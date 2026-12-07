@@ -8,127 +8,11 @@
         "env": []
     },
     {
-        "id": "1d3a4e5539d93084",
-        "type": "ui_tab",
-        "name": "Page1",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "2957d6b381c10286",
-        "type": "ui_base",
-        "theme": {
-            "name": "theme-light",
-            "lightTheme": {
-                "default": "#0094CE",
-                "baseColor": "#0094CE",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "darkTheme": {
-                "default": "#097479",
-                "baseColor": "#097479",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
-            },
-            "customTheme": {
-                "name": "Untitled Theme 1",
-                "default": "#4B7930",
-                "baseColor": "#4B7930",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-            },
-            "themeState": {
-                "base-color": {
-                    "default": "#0094CE",
-                    "value": "#0094CE",
-                    "edited": false
-                },
-                "page-titlebar-backgroundColor": {
-                    "value": "#0094CE",
-                    "edited": false
-                },
-                "page-backgroundColor": {
-                    "value": "#fafafa",
-                    "edited": false
-                },
-                "page-sidebar-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "group-textColor": {
-                    "value": "#1bbfff",
-                    "edited": false
-                },
-                "group-borderColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "group-backgroundColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "widget-textColor": {
-                    "value": "#111111",
-                    "edited": false
-                },
-                "widget-backgroundColor": {
-                    "value": "#0094ce",
-                    "edited": false
-                },
-                "widget-borderColor": {
-                    "value": "#ffffff",
-                    "edited": false
-                },
-                "base-font": {
-                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-                }
-            },
-            "angularTheme": {
-                "primary": "indigo",
-                "accents": "blue",
-                "warn": "red",
-                "background": "grey",
-                "palette": "light"
-            }
-        },
-        "site": {
-            "name": "Node-RED Dashboard",
-            "hideToolbar": "false",
-            "allowSwipe": "false",
-            "lockMenu": "false",
-            "allowTempTheme": "true",
-            "dateFormat": "DD/MM/YYYY",
-            "sizes": {
-                "sx": 48,
-                "sy": 48,
-                "gx": 6,
-                "gy": 6,
-                "cx": 6,
-                "cy": 6,
-                "px": 0,
-                "py": 0
-            }
-        }
-    },
-    {
-        "id": "b0d6dc89de25ac94",
-        "type": "ui_group",
-        "name": "Distance",
-        "tab": "1d3a4e5539d93084",
-        "order": 1,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
-    },
-    {
         "id": "8221220c597b0d9d",
         "type": "serial-port",
         "name": "COM3",
         "serialport": "COM3",
-        "serialbaud": "9600",
+        "serialbaud": "115200",
         "databits": 8,
         "parity": "none",
         "stopbits": 1,
@@ -144,42 +28,106 @@
         "responsetimeout": 10000
     },
     {
-        "id": "4b4e7aaa1a489a4b",
-        "type": "ui_tab",
-        "name": "Page2",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
+        "id": "fbda06ef3ffe3ad0",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.0.3"
+        }
     },
     {
-        "id": "6697a9af78e6b5ab",
-        "type": "ui_group",
-        "name": "Temperature",
-        "tab": "4b4e7aaa1a489a4b",
+        "id": "96011abf280ec286",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "3e5f2f371c98f89a",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "compact",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "0px"
+        }
+    },
+    {
+        "id": "d7a4a87adfcff208",
+        "type": "ui-page",
+        "name": "Home",
+        "ui": "96011abf280ec286",
+        "path": "/home",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "3e5f2f371c98f89a",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
         "order": 1,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
     },
     {
-        "id": "2f697e656859eefc",
-        "type": "ui_tab",
-        "name": "Page3",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "d8b65c911fa99cdd",
-        "type": "ui_group",
-        "name": "Light",
-        "tab": "2f697e656859eefc",
+        "id": "281ea3263f1d3575",
+        "type": "ui-group",
+        "name": "Desk conditions",
+        "page": "d7a4a87adfcff208",
+        "width": 4,
+        "height": 1,
         "order": 1,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
     },
     {
         "id": "4b6dd522af141399",
@@ -191,58 +139,49 @@
         "y": 20,
         "wires": [
             [
-                "08af038d748692f2",
-                "b0645883e1eebfbe",
-                "1c19cfd55d5e7719",
-                "e5e83b813338dbcc"
+                "5a1c0f7e2b9d4c61"
             ]
         ]
     },
     {
-        "id": "56380de03d1afc75",
-        "type": "ui_gauge",
-        "z": "e83fb476e6e4524b",
-        "name": "",
-        "group": "b0d6dc89de25ac94",
-        "order": 0,
-        "width": 0,
-        "height": 0,
-        "gtype": "gage",
-        "title": "Distance",
-        "label": "cm",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "200",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "diff": false,
-        "className": "",
-        "x": 460,
-        "y": 20,
-        "wires": []
-    },
-    {
-        "id": "08af038d748692f2",
+        "id": "5a1c0f7e2b9d4c61",
         "type": "function",
         "z": "e83fb476e6e4524b",
-        "name": "Distance Function ",
-        "func": "const line = String(msg.payload).trim();\nconst match = line.match(/^Distance:\\s*(-?\\d+(?:\\.\\d+)?)/);\n\nif (!match) return null;\n\nconst cm = Number(match[1]);\nif (!Number.isFinite(cm) || cm < 0) return null;\n\nmsg.payload = cm;\nreturn msg;",
+        "name": "Parse readings",
+        "func": "try {\n    const data = JSON.parse(String(msg.payload).trim());\n    if (data === null || typeof data !== 'object') return null;\n    msg.payload = data;\n    return msg;\n} catch (e) {\n    return null;\n}",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 250,
+        "x": 260,
         "y": 20,
         "wires": [
             [
-                "56380de03d1afc75"
+                "08af038d748692f2",
+                "b0645883e1eebfbe",
+                "e5e83b813338dbcc"
+            ]
+        ]
+    },
+    {
+        "id": "08af038d748692f2",
+        "type": "function",
+        "z": "e83fb476e6e4524b",
+        "name": "Presence status function",
+        "func": "const PRESENT_BELOW = 90;\nconst AWAY_ABOVE = 110;\nconst MAX_VALID_CM = 400;\n\nconst cm = msg.payload.distance;\nconst valid = typeof cm === 'number' && cm > 0 && cm <= MAX_VALID_CM;\n\n// No echo means nothing in range, so nobody is there\nlet present = context.get('present') || false;\nif (!valid) present = false;\nelse if (cm < PRESENT_BELOW) present = true;\nelse if (cm > AWAY_ABOVE) present = false;\ncontext.set('present', present);\n\nconst status = present ? 'Present' : 'Gone';\nconst distance = valid ? Math.round(cm) + ' cm' : 'no reading';\nmsg.payload = status + ' (' + distance + ')';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 20,
+        "wires": [
+            [
+                "dd6fbab88fb7da36"
             ]
         ]
     },
@@ -251,152 +190,111 @@
         "type": "function",
         "z": "e83fb476e6e4524b",
         "name": "Temperature function ",
-        "func": "const line = String(msg.payload).trim();\nconst match = line.match(/^Temperature:\\s*(-?\\d+(?:\\.\\d+)?)/);\n\nif (!match) return null;\n\nconst celsius = Number(match[1]);\nif (!Number.isFinite(celsius)) return null;\n\nmsg.payload = celsius;\nreturn msg;",
+        "func": "const celsius = msg.payload.temperature;\n\nif (celsius === null || celsius === undefined) {\n    return null;\n}\n\nmsg.payload = celsius.toFixed(1) + ' °C';\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 260,
+        "x": 520,
         "y": 80,
         "wires": [
             [
-                "59474f9c9c56c2e6"
+                "7d3b1e9a4c2f8a65"
             ]
         ]
     },
     {
-        "id": "59474f9c9c56c2e6",
-        "type": "ui_gauge",
+        "id": "7d3b1e9a4c2f8a65",
+        "type": "ui-text",
         "z": "e83fb476e6e4524b",
-        "name": "",
-        "group": "6697a9af78e6b5ab",
-        "order": 1,
-        "width": 0,
-        "height": 0,
-        "gtype": "gage",
-        "title": "Temperature",
-        "label": "°C",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "50",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "diff": false,
+        "group": "281ea3263f1d3575",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "name": "Current temperature",
+        "label": "Temperature",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "x": 490,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 820,
         "y": 80,
         "wires": []
-    },
-    {
-        "id": "1c19cfd55d5e7719",
-        "type": "function",
-        "z": "e83fb476e6e4524b",
-        "name": "Raw reading function ",
-        "func": "const line = String(msg.payload).trim();\nconst match = line.match(/^Light:\\s*(\\d+)\\s*\\/\\s*1023/);\n\nif (!match) return null;\n\nmsg.payload = Number(match[1]);\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 260,
-        "y": 140,
-        "wires": [
-            [
-                "5590b363823bd943"
-            ]
-        ]
     },
     {
         "id": "e5e83b813338dbcc",
         "type": "function",
         "z": "e83fb476e6e4524b",
         "name": "Percentage Function",
-        "func": "const line = String(msg.payload).trim();\nconst match = line.match(/^Light:\\s*\\d+\\s*\\/\\s*1023\\s*\\(([\\d.]+)%\\)/);\n\nif (!match) return null;\n\nmsg.payload = Number(match[1]);\nreturn msg;",
+        "func": "const ADC_MAX_READING = 1023;\n\nconst light = msg.payload.light;\n\nif (light === null || light === undefined) return null;\n\nmsg.payload = Math.round(light * 100 / ADC_MAX_READING) + ' %';\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 260,
-        "y": 200,
+        "x": 520,
+        "y": 140,
         "wires": [
             [
-                "2a7c801832009347"
+                "9f2c6a1d8b3e4570"
             ]
         ]
     },
     {
-        "id": "5590b363823bd943",
-        "type": "ui_gauge",
+        "id": "9f2c6a1d8b3e4570",
+        "type": "ui-text",
         "z": "e83fb476e6e4524b",
-        "name": "",
-        "group": "d8b65c911fa99cdd",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "gtype": "gage",
-        "title": "Raw light",
-        "label": "units",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "1023",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "diff": false,
+        "group": "281ea3263f1d3575",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "name": "Brightness",
+        "label": "Brightness",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "x": 480,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 790,
         "y": 140,
         "wires": []
     },
     {
-        "id": "2a7c801832009347",
-        "type": "ui_gauge",
+        "id": "dd6fbab88fb7da36",
+        "type": "ui-text",
         "z": "e83fb476e6e4524b",
-        "name": "",
-        "group": "d8b65c911fa99cdd",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "gtype": "gage",
-        "title": "Relative Light",
-        "label": "%",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "100",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "",
-        "seg2": "",
-        "diff": false,
+        "group": "281ea3263f1d3575",
+        "order": 1,
+        "width": "4",
+        "height": "1",
+        "name": "Presence status",
+        "label": "Presence",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "x": 520,
-        "y": 200,
+        "value": "payload",
+        "valueType": "msg",
+        "x": 800,
+        "y": 20,
         "wires": []
-    },
-    {
-        "id": "fbda06ef3ffe3ad0",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "node-red-dashboard": "3.6.6",
-            "node-red-node-serialport": "2.0.3"
-        }
     }
 ]
