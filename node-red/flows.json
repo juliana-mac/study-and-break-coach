@@ -148,7 +148,7 @@
         "type": "function",
         "z": "e83fb476e6e4524b",
         "name": "Parse readings",
-        "func": "try {\n    const data = JSON.parse(String(msg.payload).trim());\n    if (data === null || typeof data !== 'object') return null;\n    msg.payload = data;\n    return msg;\n} catch (e) {\n    return null;\n}",
+        "func": "try {\n    const text = String(msg.payload).trim();\n    const data = JSON.parse(text);\n\n    if (data === null || typeof data !== 'object') {\n        return null;\n    }\n\n    msg.payload = data;\n    return msg;\n} catch (e) {\n    return null;\n}",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
