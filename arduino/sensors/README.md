@@ -51,20 +51,21 @@ The pin numbers match the constants at the top of `sensors.ino`.
 Open **Tools → Serial Monitor** and set the baud rate to **9600**. You should see one JSON line every 30 ms:
 
 ```json
-{"distance":23.45,"temperature":22.1,"light":512}
+{"distance":23.45,"temperature":22.1,"lightAnalogValue":512,"lightRelativePercent":50}
 ```
 
-A sensor that is not connected (or gives an invalid reading) is reported as `null`:
+Unavailable distance, temperature and brightness readings are reported as
+`null`. The raw light ADC count is still shown, including endpoint values:
 
 ```json
-{"distance":null,"temperature":null,"light":null}
+{"distance":null,"temperature":null,"lightAnalogValue":0,"lightRelativePercent":null}
 ```
 
 Quick tests:
 
 - Move your hand in front of the ultrasonic sensor: `distance` changes. `null` means no echo was received within the timeout (12 ms).
 - Warm the DHT11: `temperature` changes. `null` means the DHT11 could not return a valid reading.
-- Cover the LDR: `light` changes. `null` means the reading is stuck at 0 or 1023, which usually means the divider is not connected. A fully dark LDR can occasionally read 0 and also show `null`.
+- Cover the LDR: `lightAnalogValue` and `lightRelativePercent` change. If `lightAnalogValue` is 0 or 1023, `lightRelativePercent` is `null`. This can indicate a disconnected divider, but an extreme light level can also produce an endpoint reading.
 
 ## Troubleshooting
 
@@ -79,5 +80,5 @@ Quick tests:
 ## Notes
 
 - The DHT11 reports temperature in degrees Celsius.
-- The `light` property is the raw analog reading (0–1023), not lux or a percentage.
+- `lightAnalogValue` is the 10-bit ADC count (0–1023). `lightRelativePercent` is relative brightness as a whole percentage, not lux. The sketch scales the count with `count / 1023 × 100` and rounds to the nearest whole percent. For ADC counts 0 and 1023, `lightRelativePercent` is `null`; other counts can round to 0% or 100%. Node-RED displays both values without converting them again.
 - Close the Serial Monitor before running the Node-RED flow. Only one program can use the port at a time.

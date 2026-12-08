@@ -41,9 +41,10 @@ void setup() {
 void loop() {
   float distance = readDistance();
   float temperature = readTemperature();
-  int light = readLight();
+  int lightAnalogValue = analogRead(LIGHT_PIN);
+  int lightRelativePercent = lightRelativePercentFromAdc(lightAnalogValue);
 
-  printReadings(distance, temperature, light);
+  printReadings(distance, temperature, lightAnalogValue, lightRelativePercent);
 
   delay(LOOP_DELAY_MS);
 }
@@ -94,41 +95,45 @@ float readTemperature() {
 }
 
 /**
- * @brief Read the photoresistor's analog input.
+ * @brief Convert the light sensor reading to a relative percentage.
  *
- * A reading stuck at either end of the range means the voltage divider is
- * not connected properly, so it is treated as missing.
- * @return Raw reading, or NO_LIGHT_READING when the sensor looks disconnected.
+ * The Arduino reads a value from 0 to 1023. Divide by 1023 and multiply by
+ * 100 to get a percentage, rounded to the nearest whole number. The 100L
+ * prevents overflow. Values of 0 and 1023 are treated as missing, though
+ * they can also occur in extreme light. The result is not a lux measurement.
+ * @param adcCounts Raw light sensor reading.
+ * @return Relative brightness from 0 to 100, or NO_LIGHT_READING.
  */
-int readLight() {
-  int reading = analogRead(LIGHT_PIN);
-
-  if (reading == 0 || reading == ADC_MAX_READING) {
+int lightRelativePercentFromAdc(int adcCounts) {
+  if (adcCounts == 0 || adcCounts == ADC_MAX_READING) {
     return NO_LIGHT_READING;
   }
 
-  return reading;
+  return (adcCounts * 100L + ADC_MAX_READING / 2) / ADC_MAX_READING;
 }
 
 /**
  * @brief Print all readings as a single-line JSON object.
  *
- * Values are raw numbers without units; formatting is done in Node-RED.
+ * Values are numbers without unit labels; formatting is done in Node-RED.
  * Missing readings are printed as null.
- * @param distance Distance, or NAN.
- * @param temperature Temperature, or NAN.
- * @param light Raw light reading, or NO_LIGHT_READING.
+ * @param distance Distance in centimetres, or NAN.
+ * @param temperature Temperature in degrees Celsius, or NAN.
+ * @param lightAnalogValue Raw ADC count from 0 to 1023.
+ * @param lightRelativePercent Relative brightness percentage, or NO_LIGHT_READING.
  */
-void printReadings(float distance, float temperature, int light) {
+void printReadings(float distance, float temperature, int lightAnalogValue, int lightRelativePercent) {
   Serial.print("{\"distance\":");
   printFloatOrNull(distance);
   Serial.print(",\"temperature\":");
   printFloatOrNull(temperature);
-  Serial.print(",\"light\":");
-  if (light == NO_LIGHT_READING) {
+  Serial.print(",\"lightAnalogValue\":");
+  Serial.print(lightAnalogValue);
+  Serial.print(",\"lightRelativePercent\":");
+  if (lightRelativePercent == NO_LIGHT_READING) {
     Serial.print("null");
   } else {
-    Serial.print(light);
+    Serial.print(lightRelativePercent);
   }
   Serial.println("}");
 }
