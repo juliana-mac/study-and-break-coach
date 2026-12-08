@@ -12,7 +12,7 @@
         "type": "serial-port",
         "name": "COM3",
         "serialport": "COM3",
-        "serialbaud": "115200",
+        "serialbaud": "9600",
         "databits": 8,
         "parity": "none",
         "stopbits": 1,

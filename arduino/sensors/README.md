@@ -71,7 +71,7 @@ Quick tests:
 | Problem | Fix |
 | --- | --- |
 | Port not listed | Try another cable or USB port (some cables are charge-only). |
-| Garbled text | Set the Serial Monitor baud rate to 9600. |
+| Garbled text | Set the baud rate to 9600 (Serial Monitor and Node-RED). Only one program may read the port at a time, so close the Serial Monitor while Node-RED is connected. |
 | Always `null` distance | Check TRIG/ECHO wiring (D10/D11) and 5V/GND. |
 | Temperature is wrong or extreme | Check the TMP36 orientation. Reversed pins can make it hot. |
 | Upload fails | Close other programs using the serial port (such as Node-RED) and retry. |

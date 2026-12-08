@@ -5,7 +5,7 @@ const int ULTRASONIC_SENSOR_ECHO_PIN = 11;
 const int TEMPERATURE_PIN = 9;
 const int LIGHT_PIN = A1;
 
-const unsigned long SERIAL_BAUD_RATE = 115200;
+const unsigned long SERIAL_BAUD_RATE = 9600;
 const unsigned long LOOP_DELAY_MS = 30;
 const unsigned long DHT_MIN_INTERVAL_MS = 2000;
 const unsigned long ECHO_TIMEOUT_US = 12000;
