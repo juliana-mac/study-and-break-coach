@@ -82,7 +82,7 @@ The remote complements the dashboard. Profile creation and editing, ad hoc setup
 - A pending confirmation expires after five seconds or is cancelled by a phase change or another mapped action. The other action keeps its normal meaning; unmapped buttons are ignored.
 - A single brief chirp acknowledges an accepted action or confirmation request. The dashboard shows the selection, pending request or resulting state. An unavailable mapped action shows an explanation without a success chirp.
 - Held buttons must not repeatedly start, pause or confirm actions, or produce repeated acknowledgement chirps.
-- The **LCD is timer-only**. It shows no profile menus, action feedback, confirmations or break suggestions; using these controls requires looking at the dashboard.
+- The **LCD shows the timer and live readings**. Row 1 is the remaining time; row 2 is the current temperature, relative brightness and distance (for example `21.2C 38% 16cm`). It shows no profile menus, action feedback, confirmations or break suggestions; using these controls requires looking at the dashboard.
 
 ### Presence detection
 
@@ -133,7 +133,7 @@ All parts come from the Starter Kit.
 | DHT11 | Sensor | Measures desk temperature |
 | Photoresistor (LDR) | Sensor (analog) | Measures relative desk brightness |
 | IR receiver + remote | Input, not used in class | Selects saved profiles and handles simple routine controls, with dashboard feedback and same-button confirmation for early breaks and stopping |
-| LCD1602 | Output | Shows only the timer |
+| LCD1602 | Output | Shows the timer (row 1) plus temperature, brightness and distance (row 2) |
 | RGB LED | Output | Shows the state at a glance, for example study, break, or a condition warning |
 | Active or passive buzzer | Output | Plays the break and return reminders |
 
@@ -181,7 +181,7 @@ Arrange this page in three simple groups:
 - Clear history is a separate, secondary action, not the live-statistics reset.
 - Provide ordinary navigation back to Study for full routine controls.
 
-Routine controls, timers, break guidance and confirmation prompts are not duplicated on Insights. The physical LCD remains timer-only. A remote request requiring early-break/stop confirmation switches to Study as described in the remote controls section; other actions and phase changes leave the selected page unchanged.
+Routine controls, timers, break guidance and confirmation prompts are not duplicated on Insights. The physical LCD shows only the timer and live sensor readings. A remote request requiring early-break/stop confirmation switches to Study as described in the remote controls section; other actions and phase changes leave the selected page unchanged.
 
 ### Live statistics
 
@@ -200,7 +200,7 @@ A **Reset live statistics** button clears these values. It does not affect the s
 
 ## 6. Draft README concept (under 150 words)
 
-> The Study & Break Coach is a desk companion for students following a chosen study routine. An ultrasonic sensor estimates desk attendance, pauses study counting after sustained absence, and starts breaks only once you step away. A DHT11 and a light sensor warn when the desk might be too warm or dark. Choose Pomodoro or a saved profile, or configure a one-off routine on the dashboard. The IR remote handles simple controls; ending a routine or taking an early break requires pressing the same button twice. The LCD shows the timer, while the dashboard displays confirmations and break suggestions. An RGB LED and buzzer provide local feedback. Node-RED shows daily progress, study time outside environmental limits, and seven-day insights. It measures attendance, not concentration, and offers advice rather than judgement.
+> The Study & Break Coach is a desk companion for students following a chosen study routine. An ultrasonic sensor estimates desk attendance, pauses study counting after sustained absence, and starts breaks only once you step away. A DHT11 and a light sensor warn when the desk might be too warm or dark. Choose Pomodoro or a saved profile, or configure a one-off routine on the dashboard. The IR remote handles simple controls; ending a routine or taking an early break requires pressing the same button twice. The LCD shows the timer with current temperature, brightness and distance, while the dashboard displays confirmations and break suggestions. An RGB LED and buzzer provide local feedback. Node-RED shows daily progress, study time outside environmental limits, and seven-day insights. It measures attendance, not concentration, and offers advice rather than judgement.
 
 ## 7. Evidence and limitations
 

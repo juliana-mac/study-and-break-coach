@@ -2,6 +2,8 @@
 
 `sensors.ino` reads an ultrasonic distance sensor, a DHT11 temperature sensor and a photoresistor (LDR). It prints the readings over USB serial every 30 ms.
 
+The 16×2 LCD shows the study timer on row 1 (sent by Node-RED as `T:MM:SS`, or `--:--` when no session runs) and the latest valid temperature, relative brightness and distance on row 2, for example `21.2C 38% 16cm`. A value shows dashes if no valid reading arrived for 10 seconds.
+
 ## What you need
 
 - Arduino Uno (or compatible) and a USB cable
