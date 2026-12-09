@@ -152,6 +152,22 @@
         "disabled": "false"
     },
     {
+        "id": "b2c3d4e5f6a70003",
+        "type": "ui-group",
+        "name": "Routine",
+        "page": "d7a4a87adfcff208",
+        "width": 12,
+        "height": 1,
+        "order": 2,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "a1b2c3d4e5f60002",
         "type": "ui-group",
         "name": "Study conditions",
@@ -342,5 +358,70 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "c3d4e5f6a7b80001",
+        "type": "inject",
+        "z": "e83fb476e6e4524b",
+        "name": "Tick every second",
+        "props": [{"p": "payload", "v": "{\"action\":\"tick\"}", "vt": "json"}],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "x": 90,
+        "y": 300,
+        "wires": [["c3d4e5f6a7b80002"]]
+    },
+    {
+        "id": "c3d4e5f6a7b80002",
+        "type": "function",
+        "z": "e83fb476e6e4524b",
+        "name": "Study session timer",
+        "func": "const action = msg.payload && msg.payload.action;\nlet s = flow.get('studySession') || { status: 'idle', phase: '', remainingMs: 0, phaseMs: 0, session: 0, completed: 0, config: null, message: '' };\nconst now = Date.now();\nconst whole = (v, min, max) => {\n    const n = Number(v);\n    return v !== '' && v !== null && Number.isInteger(n) && n >= min && n <= max ? n : null;\n};\nconst begin = (phase) => {\n    const c = s.config;\n    const minutes = phase === 'study' ? c.study : phase === 'long break' ? c.longBreak : c.shortBreak;\n    s.phase = phase;\n    s.phaseMs = minutes * 60000;\n    s.remainingMs = s.phaseMs;\n    s.endAt = now + s.phaseMs;\n};\nconst active = s.status === 'running' || s.status === 'paused';\n\nif (action === 'start') {\n    const c = msg.payload.config || {};\n    const config = {\n        study: whole(c.study, 1, 180),\n        shortBreak: whole(c.shortBreak, 1, 60),\n        longBreak: whole(c.longBreak, 1, 120),\n        longEvery: whole(c.longEvery, 1, 20),\n        sessions: whole(c.sessions, 1, 20)\n    };\n    if (active) {\n        s.message = 'A session is already running.';\n    } else if (Object.values(config).includes(null)) {\n        s.message = 'Enter whole numbers within the allowed ranges.';\n    } else {\n        s = { status: 'running', config, session: 1, completed: 0, message: '' };\n        begin('study');\n    }\n} else if (action === 'pause' && s.status === 'running') {\n    s.remainingMs = Math.max(0, s.endAt - now);\n    s.status = 'paused';\n    s.message = '';\n} else if (action === 'resume' && s.status === 'paused') {\n    s.endAt = now + s.remainingMs;\n    s.status = 'running';\n    s.message = '';\n} else if (action === 'stop' && active) {\n    s = { status: 'idle', phase: '', remainingMs: 0, phaseMs: 0, session: 0, completed: 0, config: null, message: 'Session stopped.' };\n} else if (action === 'tick' && s.status === 'running') {\n    s.remainingMs = Math.max(0, s.endAt - now);\n    if (s.remainingMs === 0) {\n        if (s.phase === 'study') {\n            s.completed += 1;\n            if (s.completed >= s.config.sessions) {\n                s.status = 'finished';\n                s.phase = '';\n                s.phaseMs = 0;\n                s.message = 'Routine complete.';\n            } else {\n                begin(s.completed % s.config.longEvery === 0 ? 'long break' : 'short break');\n            }\n        } else {\n            s.session += 1;\n            begin('study');\n        }\n    }\n}\n\nflow.set('studySession', s);\n\nconst secs = Math.ceil(s.remainingMs / 1000);\nconst clock = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');\nconst total = s.config ? s.config.sessions : 0;\nconst phaseFraction = s.phase === 'study' && s.phaseMs > 0 ? 1 - s.remainingMs / s.phaseMs : 0;\nconst progress = s.status === 'finished' ? 100 : total ? Math.round((s.completed + phaseFraction) / total * 100) : 0;\nconst studyMs = s.config ? s.completed * s.config.study * 60000 + (s.phase === 'study' ? s.phaseMs - s.remainingMs : 0) : 0;\n\nconst state = {\n    status: s.status,\n    phase: s.phase,\n    remainingSecs: secs,\n    phaseSecs: Math.round(s.phaseMs / 1000),\n    clock,\n    session: s.session,\n    totalSessions: total,\n    completed: s.completed,\n    progress,\n    studySecs: Math.round(studyMs / 1000),\n    message: s.message\n};\n\n// The LCD is timer-only: no labels, just the time (or dashes when idle).\nconst lcd = s.status === 'idle' ? '--:--' : clock;\nreturn [{ payload: state }, { payload: 'T:' + lcd + '\\n' }];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 300,
+        "wires": [
+            ["c3d4e5f6a7b80003"],
+            ["c3d4e5f6a7b80005"]
+        ]
+    },
+    {
+        "id": "c3d4e5f6a7b80003",
+        "type": "ui-template",
+        "z": "e83fb476e6e4524b",
+        "group": "b2c3d4e5f6a70003",
+        "page": "",
+        "ui": "",
+        "name": "Study controls",
+        "order": 1,
+        "width": "12",
+        "height": "0",
+        "format": "<template>\n    <section class='study-session'>\n        <h2>Study session</h2>\n        <form v-if='!active' @submit.prevent='start'>\n            <p>Configure a one-off session. These settings are used once and not saved.</p>\n            <label for='ss-study'>Study length (minutes)</label>\n            <input id='ss-study' v-model.number='form.study' type='number' min='1' max='180' step='1' required>\n            <label for='ss-short'>Short break (minutes)</label>\n            <input id='ss-short' v-model.number='form.shortBreak' type='number' min='1' max='60' step='1' required>\n            <label for='ss-long'>Long break (minutes)</label>\n            <input id='ss-long' v-model.number='form.longBreak' type='number' min='1' max='120' step='1' required>\n            <label for='ss-every'>Study sessions before a long break</label>\n            <input id='ss-every' v-model.number='form.longEvery' type='number' min='1' max='20' step='1' required>\n            <label for='ss-total'>Number of study sessions</label>\n            <input id='ss-total' v-model.number='form.sessions' type='number' min='1' max='20' step='1' required>\n            <button type='submit' class='ss-primary'>Start session</button>\n        </form>\n        <div v-else>\n            <p class='ss-phase'>{{ phaseLabel }}</p>\n            <p class='ss-clock' role='timer'>{{ state.clock }}</p>\n            <progress :value='state.progress' max='100' aria-label='Routine progress'></progress>\n            <p>Session {{ state.session }} of {{ state.totalSessions }} · {{ state.progress }}% of routine</p>\n            <p>Total study time so far: <strong>{{ studyTime }}</strong></p>\n            <div v-if='confirmingStop' class='ss-buttons' role='alertdialog' aria-label='Confirm stop'>\n                <span>Stop this session? Progress will be lost.</span>\n                <button type='button' class='ss-primary' @click='confirmStop'>Yes, stop</button>\n                <button type='button' @click='confirmingStop = false'>Keep going</button>\n            </div>\n            <div v-else class='ss-buttons'>\n                <button v-if=\"state.status === 'running'\" type='button' @click=\"command('pause')\">Pause</button>\n                <button v-else type='button' class='ss-primary' @click=\"command('resume')\">Resume</button>\n                <button type='button' @click='confirmingStop = true'>Stop</button>\n            </div>\n        </div>\n        <p v-if=\"state.status === 'finished'\">Routine complete: {{ state.completed }} study sessions finished, {{ studyTime }} studied.</p>\n        <p role='status'>{{ state.message }}</p>\n    </section>\n</template>\n<script>\nexport default {\n    data() { return { confirmingStop: false, form: { study: 25, shortBreak: 5, longBreak: 15, longEvery: 4, sessions: 8 } } },\n    computed: {\n        studyTime() {\n            const t = this.state.studySecs || 0;\n            const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;\n            return (h ? h + ' h ' : '') + m + ' min ' + s + ' s';\n        },\n        state() { return this.msg && this.msg.payload ? this.msg.payload : { status: 'idle', clock: '00:00', progress: 0, message: '' } },\n        active() { return this.state.status === 'running' || this.state.status === 'paused' },\n        phaseLabel() {\n            const name = this.state.phase === 'study' ? 'Study' : this.state.phase === 'long break' ? 'Long break' : 'Short break';\n            return this.state.status === 'paused' ? name + ' (paused)' : name;\n        }\n    },\n    methods: {\n        start() { this.send({ payload: { action: 'start', config: Object.assign({}, this.form) } }) },\n        command(action) { this.send({ payload: { action } }) },\n        confirmStop() { this.confirmingStop = false; this.command('stop') }\n    },\n    watch: {\n        active(value) { if (!value) this.confirmingStop = false }\n    }\n}\n</script>\n<style>\n.study-session { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; font-size: 0.75rem; }\n.study-session h2 { margin: 0; font-size: 0.8rem; font-weight: 600; }\n.study-session p { margin: 0; }\n.study-session label, .study-session input, .study-session button { display: block; font-size: 0.75rem; }\n.study-session input { border: 1px solid #666; border-radius: 4px; padding: 4px 6px; margin: 2px 0 6px; width: 100%; }\n.study-session button { border: 1px solid #0d74ce; color: #0d74ce; border-radius: 4px; padding: 4px 12px; }\n.study-session button.ss-primary { background: #0d74ce; color: white; }\n.study-session progress { width: 100%; }\n.ss-buttons { display: flex; gap: 8px; }\n.ss-phase { font-weight: 600; line-height: 1.4; }\n.ss-clock { font-size: 1.1rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 620,
+        "y": 280,
+        "wires": [["c3d4e5f6a7b80002"]]
+    },
+    {
+        "id": "c3d4e5f6a7b80005",
+        "type": "serial out",
+        "z": "e83fb476e6e4524b",
+        "name": "Timer to Arduino LCD",
+        "serial": "8221220c597b0d9d",
+        "x": 640,
+        "y": 400,
+        "wires": []
     }
 ]

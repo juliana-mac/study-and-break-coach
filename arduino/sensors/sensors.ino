@@ -1,4 +1,5 @@
 #include <DHT.h>
+#include <LiquidCrystal.h>
 
 const int ULTRASONIC_SENSOR_TRIGGER_PIN = 10;
 const int ULTRASONIC_SENSOR_ECHO_PIN = 11;
@@ -11,12 +12,16 @@ const unsigned long DHT_MIN_INTERVAL_MS = 2000;
 const unsigned long ECHO_TIMEOUT_US = 12000;
 const unsigned int TRIGGER_SETTLE_US = 2;
 const unsigned int TRIGGER_PULSE_US = 10;
+const byte TIMER_LINE_MAX = 8;
 
 const float SOUND_SPEED_CM_PER_US = 0.0343;
 const float ROUND_TRIP_FACTOR = 2.0;
 const int NO_LIGHT_READING = -1;
 const int ADC_LEVELS = 1024;
 const int ADC_MAX_READING = ADC_LEVELS - 1;
+
+const int rs = 7, en = 6, d4 = 5, d5 = 4, d6 = 3, d7 = 2;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
 DHT dht(TEMPERATURE_PIN, DHT11);
 
@@ -26,6 +31,9 @@ DHT dht(TEMPERATURE_PIN, DHT11);
  * Called once when the Arduino starts or resets.
  */
 void setup() {
+  lcd.begin(16, 2);
+  showTimer("--:--");
+
   pinMode(ULTRASONIC_SENSOR_TRIGGER_PIN, OUTPUT);
   pinMode(ULTRASONIC_SENSOR_ECHO_PIN, INPUT);
   Serial.begin(SERIAL_BAUD_RATE);
@@ -36,9 +44,11 @@ void setup() {
  * @brief Read sensor measurements and print them as one JSON line.
  *
  * Called repeatedly after setup(). Sensors that are not connected are
- * reported as null.
+ * reported as null. Timer lines from Node-RED are handled on every pass.
  */
 void loop() {
+  readTimerCommands();
+
   float distance = readDistance();
   float temperature = readTemperature();
   int lightAnalogValue = analogRead(LIGHT_PIN);
@@ -48,6 +58,51 @@ void loop() {
 
   delay(LOOP_DELAY_MS);
 }
+
+/**
+ * @brief Show only the timer on the LCD.
+ * @param text Time text such as "24:59" or "--:--".
+ */
+void showTimer(const char* text) {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(text);
+}
+
+/**
+ * @brief Read incoming serial lines of the form "T:MM:SS" without blocking.
+ *
+ * The LCD is only redrawn when the text changes. Other lines are ignored.
+ */
+void readTimerCommands() {
+  static char line[TIMER_LINE_MAX + 1];
+  static byte length = 0;
+  static char shown[TIMER_LINE_MAX + 1] = "--:--";
+
+  while (Serial.available() > 0) {
+    char c = Serial.read();
+
+    if (c == '\r') {
+      continue;
+    }
+
+    if (c != '\n') {
+      if (length < TIMER_LINE_MAX) {
+        line[length++] = c;
+      }
+      continue;
+    }
+
+    line[length] = '\0';
+    length = 0;
+
+    if (line[0] == 'T' && line[1] == ':' && strcmp(line + 2, shown) != 0) {
+      strcpy(shown, line + 2);
+      showTimer(shown);
+    }
+  }
+}
+
 
 /**
  * @brief Measure the ultrasonic distance.
