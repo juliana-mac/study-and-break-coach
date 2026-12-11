@@ -10,3 +10,8 @@ temperatures. The default range is 18–24 °C, inclusive. Home shows blue for
 too cold, green for acceptable, and red for too hot. Settings are saved in
 the current browser's local storage; clearing browser data removes them. The
 DHT11 is accurate to approximately ±2 °C, so this advice is approximate.
+
+## Arduino sketch
+
+Start with [`arduino.ino`](arduino/arduino.ino) to follow the program, or see the
+[Arduino setup guide](arduino/README.md) for wiring and upload instructions.
