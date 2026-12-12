@@ -174,7 +174,7 @@ Arrange this page in three simple groups:
 | Group | Contents |
 | --- | --- |
 | Live desk conditions | Current distance/presence, temperature and light; a live history chart and gauge or level indicator for each sensor; raw light ADC (0–1023) beside converted relative brightness; adjustable temperature/light limits, desk distance and absence delay |
-| Live statistics | Rolling temperature/light averages and accumulated study time outside the limits; Reset live statistics |
+| Live statistics | Temperature/light moving averages and trends, plus the current away time; Reset statistics |
 | Day/week history | Today by default, with selectable day/week summaries across the latest seven days: study minutes, completed/shortened/stopped sessions, interruptions, intentional break minutes, absence-paused minutes and summarized temperature/light conditions |
 
 - Sensors remain live while a routine runs and when no routine is running. Study-time statistics accumulate only during counted study time.
@@ -187,10 +187,13 @@ Routine controls, timers, break guidance and confirmation prompts are not duplic
 
 | Statistic | Why it is useful |
 | --- | --- |
-| Rolling average of temperature and light | Smooths sensor noise so the student sees the real condition, not a jumpy number |
-| Study time spent above the temperature limit or below the light limit | Shows how much of the study time happened in poor conditions |
+| Moving average of temperature and light | Smooths sensor noise so the student sees the real condition, not a jumpy number |
+| Trend of temperature and light (↑ rising, ↓ falling, → stable) | Shows whether the desk is warming, cooling, brightening or darkening. It describes direction, not whether conditions are good |
+| Away time | Shows how long the current uninterrupted absence has lasted |
 
-A **Reset live statistics** button clears these values. It does not affect the study timer or the saved history.
+Readings are sampled at most once per second. The moving average uses the newest 10 samples. The trend compares the newest half of a configurable trend window (default 30 seconds, 5–120 seconds on the Settings page) with the older half; differences below the configurable trend tolerance count as stable (temperature 0.1–5 °C, default 0.5 °C; brightness 0.5–25 percentage points, default 2). The away time is counted by Node-RED's 1-second tick, and a missed ultrasonic echo keeps the last confirmed presence. Statistics are marked stale, and presence becomes unknown, after 10 seconds without valid data; unknown time never counts as absence.
+
+A **Reset statistics** button clears the averages and trends and restarts the away timer. It does not affect settings, the study timer or the history charts.
 
 ### Storage
 

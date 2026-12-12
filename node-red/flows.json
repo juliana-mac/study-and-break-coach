@@ -19,8 +19,8 @@
             "4b6dd522af141399",
             "5a1c0f7e2b9d4c61"
         ],
-        "x": 24,
-        "y": 229,
+        "x": 54,
+        "y": 79,
         "w": 442,
         "h": 82
     },
@@ -28,61 +28,59 @@
         "id": "f3a4b5c6d7e80002",
         "type": "group",
         "z": "e83fb476e6e4524b",
-        "name": "2. Detect desk presence",
+        "name": "2. Detect desk presence and count the current absence",
         "style": {
             "label": true
         },
         "nodes": [
             "08af038d748692f2",
-            "f2a3b4c5d6e70011"
+            "f2a3b4c5d6e70011",
+            "f2a3b4c5d6e70016",
+            "f2a3b4c5d6e70017"
         ],
-        "x": 734,
-        "y": 19,
-        "w": 482,
-        "h": 82
+        "x": 744,
+        "y": -1,
+        "w": 912,
+        "h": 122
     },
     {
         "id": "f3a4b5c6d7e80003",
         "type": "group",
         "z": "e83fb476e6e4524b",
-        "name": "3. Temperature statistics: average, min and max of last 10 readings",
+        "name": "3. Temperature statistics: 10-sample moving average, min and max; 30-sample trend",
         "style": {
             "label": true
         },
         "nodes": [
             "f1a2b3c4d5e60001",
-            "f1a2b3c4d5e60002",
-            "f1a2b3c4d5e60003",
-            "f1a2b3c4d5e60007",
-            "f1a2b3c4d5e60008",
             "f2a3b4c5d6e70002",
             "f2a3b4c5d6e70012",
-            "f2a3b4c5d6e70013"
+            "f2a3b4c5d6e70013",
+            "f1a2b3c4d5e60009"
         ],
         "x": 734,
         "y": 139,
-        "w": 1532,
+        "w": 1152,
         "h": 142
     },
     {
         "id": "f3a4b5c6d7e80005",
         "type": "group",
         "z": "e83fb476e6e4524b",
-        "name": "4. Brightness statistics: average of last 10 readings",
+        "name": "4. Brightness statistics: 10-sample moving average; 30-sample trend",
         "style": {
             "label": true
         },
         "nodes": [
             "f1a2b3c4d5e60004",
-            "f1a2b3c4d5e60005",
-            "f1a2b3c4d5e60006",
             "f2a3b4c5d6e70003",
             "f2a3b4c5d6e70014",
-            "f2a3b4c5d6e70015"
+            "f2a3b4c5d6e70015",
+            "f1a2b3c4d5e6000a"
         ],
         "x": 734,
         "y": 319,
-        "w": 1072,
+        "w": 1142,
         "h": 142
     },
     {
@@ -106,7 +104,7 @@
         "id": "f3a4b5c6d7e80004",
         "type": "group",
         "z": "e83fb476e6e4524b",
-        "name": "6. Settings: reset live statistics and store desk distance",
+        "name": "6. Settings: reset live statistics, store desk distance and statistics settings",
         "style": {
             "label": true
         },
@@ -114,7 +112,8 @@
             "a1b2c3d4e5f60003",
             "f2a3b4c5d6e70001",
             "f2a3b4c5d6e70004",
-            "f2a3b4c5d6e70005"
+            "f2a3b4c5d6e70005",
+            "f2a3b4c5d6e70018"
         ],
         "x": 14,
         "y": 539,
@@ -185,8 +184,7 @@
         "env": [],
         "modules": {
             "@flowfuse/node-red-dashboard": "1.39.0",
-            "node-red-node-serialport": "2.1.1",
-            "node-red-node-smooth": "0.1.2"
+            "node-red-node-serialport": "2.1.1"
         }
     },
     {
@@ -375,8 +373,8 @@
         "g": "f3a4b5c6d7e80001",
         "name": "COM3",
         "serial": "8221220c597b0d9d",
-        "x": 100,
-        "y": 270,
+        "x": 130,
+        "y": 120,
         "wires": [
             [
                 "5a1c0f7e2b9d4c61"
@@ -396,8 +394,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 310,
-        "y": 270,
+        "x": 340,
+        "y": 120,
         "wires": [
             [
                 "08af038d748692f2",
@@ -430,7 +428,7 @@
         "y": 180,
         "wires": [
             [
-                "f1a2b3c4d5e60002"
+                "f1a2b3c4d5e60009"
             ],
             [
                 "f2a3b4c5d6e70013"
@@ -438,100 +436,19 @@
         ]
     },
     {
-        "id": "f1a2b3c4d5e60002",
-        "type": "change",
+        "id": "f1a2b3c4d5e60009",
+        "type": "function",
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80003",
-        "name": "Copy temperature to statistics fields",
-        "rules": [
-            {
-                "t": "set",
-                "p": "temperatureAverage",
-                "pt": "msg",
-                "to": "payload.temperature",
-                "tot": "msg"
-            },
-            {
-                "t": "set",
-                "p": "temperatureMin",
-                "pt": "msg",
-                "to": "payload.temperature",
-                "tot": "msg"
-            },
-            {
-                "t": "set",
-                "p": "temperatureMax",
-                "pt": "msg",
-                "to": "payload.temperature",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1170,
-        "y": 180,
-        "wires": [
-            [
-                "f1a2b3c4d5e60003"
-            ]
-        ]
-    },
-    {
-        "id": "f1a2b3c4d5e60003",
-        "type": "smooth",
-        "z": "e83fb476e6e4524b",
-        "g": "f3a4b5c6d7e80003",
-        "name": "Average of last 10",
-        "property": "temperatureAverage",
-        "action": "mean",
-        "count": "10",
-        "round": "",
-        "mult": "single",
-        "reduce": false,
+        "name": "Temperature statistics (sampled once per second)",
+        "func": "// Live statistics, sampled at most once per second.\n// The moving average, minimum and maximum use the newest 10 samples (about 10 seconds).\n// The trend uses a configurable window (default 30 samples, about 30 seconds).\n// The Settings page stores the trend window (seconds) and tolerance in flow context.\nconst settings = flow.get('statisticsSettings') || {};\nconst AVERAGE_WINDOW = 10;\nconst TREND_WINDOW = settings.trendWindow || 30;\nconst SAMPLE_INTERVAL_MS = 1000;\nconst STALE_AFTER_MS = 10000;\n// Trend changes smaller than this count as stable, to ignore sensor noise.\nconst STABLE_TOLERANCE = settings.temperatureTolerance || 0.5; // °C\n\nconst now = Date.now();\n\nif (msg.reset) {\n    context.set('samples', []);\n    context.set('lastSampleAt', 0);\n    return { topic: 'reset', temperatureStats: summarise([]) };\n}\n\nlet samples = context.get('samples') || [];\n\n// After 10 seconds without a valid reading, start fresh windows.\nif (now - (context.get('lastValidAt') || 0) > STALE_AFTER_MS) {\n    samples = [];\n}\ncontext.set('lastValidAt', now);\n\nif (now - (context.get('lastSampleAt') || 0) >= SAMPLE_INTERVAL_MS) {\n    samples.push(msg.payload.temperature);\n    context.set('lastSampleAt', now);\n}\n// Keep only the samples the longest window needs; this also applies a shorter trend window.\nsamples = samples.slice(-Math.max(AVERAGE_WINDOW, TREND_WINDOW));\ncontext.set('samples', samples);\n\nmsg.temperatureStats = summarise(samples);\nreturn msg;\n\nfunction mean(values) {\n    return values.reduce((sum, value) => sum + value, 0) / values.length;\n}\n\n// The trend compares the newest half of the trend window with the older half.\nfunction summarise(values) {\n    const recent = values.slice(-AVERAGE_WINDOW);\n    const trendValues = values.slice(-TREND_WINDOW);\n    const stats = {\n        samples: recent.length,\n        windowSize: AVERAGE_WINDOW,\n        trendSamples: trendValues.length,\n        trendWindowSize: TREND_WINDOW,\n        average: null,\n        min: null,\n        max: null,\n        trend: null,\n        change: null\n    };\n    if (recent.length === 0) {\n        return stats;\n    }\n    stats.average = mean(recent);\n    stats.min = Math.min(...recent);\n    stats.max = Math.max(...recent);\n    if (trendValues.length === TREND_WINDOW) {\n        // For an odd window, the middle sample is left out so both halves are equal.\n        const half = Math.floor(TREND_WINDOW / 2);\n        // Rounding avoids floating-point results such as 0.4999 instead of 0.5.\n        stats.change = Math.round((mean(trendValues.slice(-half)) - mean(trendValues.slice(0, half))) * 100) / 100;\n        if (Math.abs(stats.change) < STABLE_TOLERANCE) {\n            stats.trend = 'stable';\n        } else if (stats.change > 0) {\n            stats.trend = 'rising';\n        } else {\n            stats.trend = 'falling';\n        }\n    }\n    return stats;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
         "x": 1460,
-        "y": 180,
-        "wires": [
-            [
-                "f1a2b3c4d5e60007"
-            ]
-        ]
-    },
-    {
-        "id": "f1a2b3c4d5e60007",
-        "type": "smooth",
-        "z": "e83fb476e6e4524b",
-        "g": "f3a4b5c6d7e80003",
-        "name": "Minimum of last 10",
-        "property": "temperatureMin",
-        "action": "min",
-        "count": "10",
-        "round": "",
-        "mult": "single",
-        "reduce": false,
-        "x": 1680,
-        "y": 180,
-        "wires": [
-            [
-                "f1a2b3c4d5e60008"
-            ]
-        ]
-    },
-    {
-        "id": "f1a2b3c4d5e60008",
-        "type": "smooth",
-        "z": "e83fb476e6e4524b",
-        "g": "f3a4b5c6d7e80003",
-        "name": "Maximum of last 10",
-        "property": "temperatureMax",
-        "action": "max",
-        "count": "10",
-        "round": "",
-        "mult": "single",
-        "reduce": false,
-        "x": 1900,
         "y": 180,
         "wires": [
             [
@@ -562,7 +479,7 @@
         "y": 360,
         "wires": [
             [
-                "f1a2b3c4d5e60005"
+                "f1a2b3c4d5e6000a"
             ],
             [
                 "f2a3b4c5d6e70015"
@@ -570,45 +487,18 @@
         ]
     },
     {
-        "id": "f1a2b3c4d5e60005",
-        "type": "change",
+        "id": "f1a2b3c4d5e6000a",
+        "type": "function",
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80005",
-        "name": "Copy brightness to statistics field",
-        "rules": [
-            {
-                "t": "set",
-                "p": "brightnessAverage",
-                "pt": "msg",
-                "to": "payload.lightRelativePercent",
-                "tot": "msg"
-            }
-        ],
-        "action": "",
-        "property": "",
-        "from": "",
-        "to": "",
-        "reg": false,
-        "x": 1170,
-        "y": 360,
-        "wires": [
-            [
-                "f1a2b3c4d5e60006"
-            ]
-        ]
-    },
-    {
-        "id": "f1a2b3c4d5e60006",
-        "type": "smooth",
-        "z": "e83fb476e6e4524b",
-        "g": "f3a4b5c6d7e80005",
-        "name": "Average of last 10",
-        "property": "brightnessAverage",
-        "action": "mean",
-        "count": "10",
-        "round": "",
-        "mult": "single",
-        "reduce": false,
+        "name": "Brightness statistics (sampled once per second)",
+        "func": "// Live statistics, sampled at most once per second.\n// The moving average, minimum and maximum use the newest 10 samples (about 10 seconds).\n// The trend uses a configurable window (default 30 samples, about 30 seconds).\n// The Settings page stores the trend window (seconds) and tolerance in flow context.\nconst settings = flow.get('statisticsSettings') || {};\nconst AVERAGE_WINDOW = 10;\nconst TREND_WINDOW = settings.trendWindow || 30;\nconst SAMPLE_INTERVAL_MS = 1000;\nconst STALE_AFTER_MS = 10000;\n// Trend changes smaller than this count as stable, to ignore sensor noise.\nconst STABLE_TOLERANCE = settings.brightnessTolerance || 2; // percentage points\n\nconst now = Date.now();\n\nif (msg.reset) {\n    context.set('samples', []);\n    context.set('lastSampleAt', 0);\n    return { topic: 'reset', brightnessStats: summarise([]) };\n}\n\nlet samples = context.get('samples') || [];\n\n// After 10 seconds without a valid reading, start fresh windows.\nif (now - (context.get('lastValidAt') || 0) > STALE_AFTER_MS) {\n    samples = [];\n}\ncontext.set('lastValidAt', now);\n\nif (now - (context.get('lastSampleAt') || 0) >= SAMPLE_INTERVAL_MS) {\n    samples.push(msg.payload.lightRelativePercent);\n    context.set('lastSampleAt', now);\n}\n// Keep only the samples the longest window needs; this also applies a shorter trend window.\nsamples = samples.slice(-Math.max(AVERAGE_WINDOW, TREND_WINDOW));\ncontext.set('samples', samples);\n\nmsg.brightnessStats = summarise(samples);\nreturn msg;\n\nfunction mean(values) {\n    return values.reduce((sum, value) => sum + value, 0) / values.length;\n}\n\n// The trend compares the newest half of the trend window with the older half.\nfunction summarise(values) {\n    const recent = values.slice(-AVERAGE_WINDOW);\n    const trendValues = values.slice(-TREND_WINDOW);\n    const stats = {\n        samples: recent.length,\n        windowSize: AVERAGE_WINDOW,\n        trendSamples: trendValues.length,\n        trendWindowSize: TREND_WINDOW,\n        average: null,\n        min: null,\n        max: null,\n        trend: null,\n        change: null\n    };\n    if (recent.length === 0) {\n        return stats;\n    }\n    stats.average = mean(recent);\n    stats.min = Math.min(...recent);\n    stats.max = Math.max(...recent);\n    if (trendValues.length === TREND_WINDOW) {\n        // For an odd window, the middle sample is left out so both halves are equal.\n        const half = Math.floor(TREND_WINDOW / 2);\n        // Rounding avoids floating-point results such as 0.4999 instead of 0.5.\n        stats.change = Math.round((mean(trendValues.slice(-half)) - mean(trendValues.slice(0, half))) * 100) / 100;\n        if (Math.abs(stats.change) < STABLE_TOLERANCE) {\n            stats.trend = 'stable';\n        } else if (stats.change > 0) {\n            stats.trend = 'rising';\n        } else {\n            stats.trend = 'falling';\n        }\n    }\n    return stats;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
         "x": 1460,
         "y": 360,
         "wires": [
@@ -622,15 +512,15 @@
         "type": "function",
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80002",
-        "name": "Detect desk presence",
-        "func": "// The Settings page stores the desk distance (cm) in flow context.\nconst deskDistance = flow.get('deskDistance') || 100;\nconst distance = msg.payload.distance;\n\nmsg.present = distance !== null && distance < deskDistance;\nreturn msg;",
+        "name": "Detect desk presence and count away time",
+        "func": "// Presence is 'present', 'away' or 'unknown'.\n// awaySecs counts the 1-second ticks of the current uninterrupted absence.\n// A missed echo (distance null) keeps the last confirmed presence.\n// After 10 seconds without a valid distance, presence is unknown and unknown time never counts as absence.\nconst STALE_AFTER_MS = 10000;\nconst now = Date.now();\n\nlet presence = context.get('presence') || 'unknown';\nlet awaySecs = context.get('awaySecs');\nif (now - (context.get('lastValidAt') || 0) > STALE_AFTER_MS) {\n    presence = 'unknown';\n}\n\nif (msg.topic === 'tick') {\n    if (presence === 'away') {\n        awaySecs += 1;\n    }\n} else if (msg.reset) {\n    // Restart the current absence without changing presence.\n    if (presence === 'away') {\n        awaySecs = 0;\n    }\n} else if (msg.payload.distance !== null) {\n    // The Settings page stores the desk distance (cm) in flow context.\n    const deskDistance = flow.get('deskDistance') || 100;\n    const next = msg.payload.distance < deskDistance ? 'present' : 'away';\n    context.set('lastValidAt', now);\n    // A new absence starts when away follows present or unknown.\n    if (next === 'away' && presence !== 'away') {\n        awaySecs = 0;\n    }\n    presence = next;\n}\n\nif (presence !== 'away') {\n    awaySecs = null;\n}\ncontext.set('presence', presence);\ncontext.set('awaySecs', awaySecs);\n\nif (msg.topic === 'tick' || msg.reset) {\n    return { topic: msg.topic, presence, awaySecs };\n}\nmsg.presence = presence;\nmsg.awaySecs = awaySecs;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 860,
+        "x": 1230,
         "y": 60,
         "wires": [
             [
@@ -650,7 +540,7 @@
         "order": 1,
         "width": "4",
         "height": "0",
-        "format": "<template>\n    <form class=\"study-settings\" @submit.prevent=\"saveSettings\">\n        <p class=\"study-settings-description\">Set your desk distance, temperature comfort range and minimum desk brightness, then save them together.</p>\n        <fieldset>\n            <legend>Desk presence</legend>\n            <label for=\"desk-distance\">Desk distance (cm)</label>\n            <input id=\"desk-distance\" v-model=\"deskDistance\" type=\"number\" min=\"15\" max=\"190\" step=\"any\" required>\n            <p>You count as present when closer than this distance.</p>\n        </fieldset>\n        <fieldset>\n            <legend>Temperature comfort range (°C)</legend>\n            <label for=\"temperature-min\">Minimum temperature (°C)</label>\n            <input id=\"temperature-min\" v-model=\"min\" type=\"number\" step=\"any\" required>\n            <label for=\"temperature-max\">Maximum temperature (°C)</label>\n            <input id=\"temperature-max\" v-model=\"max\" type=\"number\" step=\"any\" required>\n        </fieldset>\n        <fieldset>\n            <legend>Desk brightness</legend>\n            <label for=\"brightness-min\">Minimum relative brightness (%)</label>\n            <input id=\"brightness-min\" v-model=\"threshold\" type=\"number\" min=\"0\" max=\"100\" step=\"any\">\n            <p>Leave blank to disable the brightness target.</p>\n        </fieldset>\n        <fieldset>\n            <legend>Smoothing</legend>\n            <p>Temperature average, minimum and maximum, plus brightness average, use the 10 most recent valid readings.</p>\n            <button type=\"button\" @click=\"resetAverages\">Reset rolling averages</button>\n        </fieldset>\n        <button type=\"submit\">Save settings</button>\n        <p role=\"status\">{{ feedback }}</p>\n    </form>\n</template>\n<script>\nexport default {\n    data() { return { min: 18, max: 24, threshold: '', deskDistance: 100, feedback: '' } },\n    methods: {\n        isValidDeskDistance(value) {\n            return typeof value === 'number' && Number.isFinite(value) && value >= 15 && value <= 190;\n        },\n        sendDeskDistance() {\n            this.send({ topic: 'deskDistance', payload: this.deskDistance });\n        },\n        readSettings() {\n            const key = 'studyCoachSettings';\n            const raw = localStorage.getItem(key);\n            const settings = raw === null ? { temperatureLimits: { min: 18, max: 24 }, brightnessThreshold: null, deskDistance: 100 } : JSON.parse(raw);\n            if (!settings || !settings.temperatureLimits || typeof settings.temperatureLimits.min !== 'number' || typeof settings.temperatureLimits.max !== 'number' || !Number.isFinite(settings.temperatureLimits.min) || !Number.isFinite(settings.temperatureLimits.max) || settings.temperatureLimits.min > settings.temperatureLimits.max || (settings.brightnessThreshold !== null && (typeof settings.brightnessThreshold !== 'number' || !Number.isFinite(settings.brightnessThreshold) || settings.brightnessThreshold < 0 || settings.brightnessThreshold > 100)) || (settings.deskDistance !== undefined && !this.isValidDeskDistance(settings.deskDistance))) throw new Error('Invalid saved settings');\n            // Settings saved before the desk distance existed use the default.\n            if (settings.deskDistance === undefined) settings.deskDistance = 100;\n            if (raw === null) localStorage.setItem(key, JSON.stringify(settings));\n            localStorage.removeItem('studyCoachTemperatureLimits');\n            localStorage.removeItem('studyCoachBrightnessThreshold');\n            return settings;\n        },\n        loadSettings() {\n            try {\n                const settings = this.readSettings();\n                this.min = settings.temperatureLimits.min;\n                this.max = settings.temperatureLimits.max;\n                this.threshold = settings.brightnessThreshold === null ? '' : settings.brightnessThreshold;\n                this.deskDistance = settings.deskDistance;\n                this.sendDeskDistance();\n            } catch (error) {\n                this.feedback = 'Could not load saved settings. Please save them again.';\n            }\n        },\n        saveSettings() {\n            if (String(this.min).trim() === '' || String(this.max).trim() === '') {\n                this.feedback = 'Enter both temperature limits.';\n                return;\n            }\n            const min = Number(this.min);\n            const max = Number(this.max);\n            if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {\n                this.feedback = 'Enter valid temperature limits with the minimum at or below the maximum.';\n                return;\n            }\n            const rawThreshold = String(this.threshold).trim();\n            const brightnessThreshold = rawThreshold === '' ? null : Number(this.threshold);\n            if (brightnessThreshold !== null && (!Number.isFinite(brightnessThreshold) || brightnessThreshold < 0 || brightnessThreshold > 100)) {\n                this.feedback = 'Enter a brightness threshold from 0 to 100%, or leave it blank.';\n                return;\n            }\n            const deskDistance = String(this.deskDistance).trim() === '' ? NaN : Number(this.deskDistance);\n            if (!this.isValidDeskDistance(deskDistance)) {\n                this.feedback = 'Enter a desk distance from 15 to 190 cm.';\n                return;\n            }\n            try {\n                const settings = { temperatureLimits: { min, max }, brightnessThreshold, deskDistance };\n                localStorage.setItem('studyCoachSettings', JSON.stringify(settings));\n                localStorage.removeItem('studyCoachTemperatureLimits');\n                localStorage.removeItem('studyCoachBrightnessThreshold');\n                window.dispatchEvent(new Event('study-coach-settings'));\n                this.deskDistance = deskDistance;\n                this.sendDeskDistance();\n                this.feedback = 'Study settings saved in this browser.';\n            } catch (error) {\n                this.feedback = 'Could not save study settings in this browser.';\n            }\n        },\n        onStorage(event) { if (event.key === 'studyCoachSettings' || event.key === null) this.loadSettings() },\n        onSettings() { this.loadSettings() },\n        resetAverages() {\n            this.send({ topic: 'reset', reset: true });\n            this.feedback = 'Rolling averages reset. Saved history is not affected.';\n        }\n    },\n    mounted() {\n        this.loadSettings();\n        window.addEventListener('storage', this.onStorage);\n        window.addEventListener('study-coach-settings', this.onSettings);\n    },\n    unmounted() {\n        window.removeEventListener('storage', this.onStorage);\n        window.removeEventListener('study-coach-settings', this.onSettings);\n    }\n}\n</script>\n<style>\n.study-settings { display: grid; gap: 18px; padding: 12px 0; }\n.study-settings-description { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #d5d9de; }\n.study-settings label, .study-settings input, .study-settings button { display: block; }\n.study-settings fieldset { border: 1px solid #aaa; border-radius: 4px; padding: 16px; margin: 0; }\n.study-settings legend { padding: 0 4px; }\n.study-settings input { border: 1px solid #666; border-radius: 4px; padding: 6px; margin: 4px 0 12px; width: 100%; }\n.study-settings fieldset p { margin: 4px 0 0; }\n.study-settings button { background: #0d74ce; color: white; border-radius: 4px; padding: 8px; }\n</style>",
+        "format": "<template>\n    <form class=\"study-settings\" @submit.prevent=\"saveSettings\">\n        <p class=\"study-settings-description\">Set your desk distance, temperature comfort range, minimum desk brightness and trend indicators, then save them together.</p>\n        <fieldset>\n            <legend>Desk presence</legend>\n            <label for=\"desk-distance\">Desk distance (cm)</label>\n            <input id=\"desk-distance\" v-model=\"deskDistance\" type=\"number\" min=\"15\" max=\"190\" step=\"any\" required>\n            <p>You count as present when closer than this distance.</p>\n        </fieldset>\n        <fieldset>\n            <legend>Temperature comfort range (°C)</legend>\n            <label for=\"temperature-min\">Minimum temperature (°C)</label>\n            <input id=\"temperature-min\" v-model=\"min\" type=\"number\" step=\"any\" required>\n            <label for=\"temperature-max\">Maximum temperature (°C)</label>\n            <input id=\"temperature-max\" v-model=\"max\" type=\"number\" step=\"any\" required>\n        </fieldset>\n        <fieldset>\n            <legend>Desk brightness</legend>\n            <label for=\"brightness-min\">Minimum relative brightness (%)</label>\n            <input id=\"brightness-min\" v-model=\"threshold\" type=\"number\" min=\"0\" max=\"100\" step=\"any\">\n            <p>Leave blank to disable the brightness target.</p>\n        </fieldset>\n        <fieldset class=\"study-statistics\">\n            <legend>Trend indicators</legend>\n            <p>These settings only change the trend arrows. The moving average, minimum and maximum always use the last 10 samples (one per second) and are not configurable.</p>\n            <div class=\"study-field\">\n                <label for=\"trend-window\">Trend window (seconds)</label>\n                <input id=\"trend-window\" v-model=\"trendWindow\" type=\"number\" min=\"5\" max=\"120\" step=\"1\" required>\n                <p>5–120. Compares the newer half of this window with the older half. Short reacts faster; long catches slow changes.</p>\n            </div>\n            <div class=\"study-field\">\n                <label for=\"temperature-tolerance\">Temperature trend tolerance (°C)</label>\n                <input id=\"temperature-tolerance\" v-model=\"temperatureTolerance\" type=\"number\" min=\"0.1\" max=\"5\" step=\"any\" required>\n                <p>0.1–5. A smaller difference between the halves shows Stable. Raise it if the arrow flickers.</p>\n            </div>\n            <div class=\"study-field\">\n                <label for=\"brightness-tolerance\">Brightness trend tolerance (percentage points)</label>\n                <input id=\"brightness-tolerance\" v-model=\"brightnessTolerance\" type=\"number\" min=\"0.5\" max=\"25\" step=\"any\" required>\n                <p>0.5–25. Same rule; 40% to 42% is a 2-point difference.</p>\n            </div>\n        </fieldset>\n        <fieldset class=\"study-statistics\">\n            <legend>Reset statistics</legend>\n            <div class=\"study-field\">\n                <button type=\"button\" class=\"study-reset-button\" @click=\"resetStatistics\">Reset statistics</button>\n                <p>Clears the moving averages, minimum, maximum and trends, and restarts the away timer.</p>\n            </div>\n        </fieldset>\n        <button type=\"submit\">Save settings</button>\n        <p role=\"status\">{{ feedback }}</p>\n    </form>\n</template>\n<script>\nexport default {\n    data() { return { min: 18, max: 24, threshold: '', deskDistance: 100, trendWindow: 30, temperatureTolerance: 0.5, brightnessTolerance: 2, feedback: '' } },\n    methods: {\n        isValidDeskDistance(value) {\n            return typeof value === 'number' && Number.isFinite(value) && value >= 15 && value <= 190;\n        },\n        sendDeskDistance() {\n            this.send({ topic: 'deskDistance', payload: this.deskDistance });\n        },\n        isValidTrendWindow(value) {\n            return Number.isInteger(value) && value >= 5 && value <= 120;\n        },\n        isValidNumber(value, min, max) {\n            return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;\n        },\n        sendStatisticsSettings() {\n            this.send({ topic: 'statisticsSettings', payload: { trendWindow: this.trendWindow, temperatureTolerance: this.temperatureTolerance, brightnessTolerance: this.brightnessTolerance } });\n        },\n        readSettings() {\n            const key = 'studyCoachSettings';\n            const raw = localStorage.getItem(key);\n            const settings = raw === null ? { temperatureLimits: { min: 18, max: 24 }, brightnessThreshold: null, deskDistance: 100, trendWindow: 30, temperatureTolerance: 0.5, brightnessTolerance: 2 } : JSON.parse(raw);\n            if (!settings || !settings.temperatureLimits || typeof settings.temperatureLimits.min !== 'number' || typeof settings.temperatureLimits.max !== 'number' || !Number.isFinite(settings.temperatureLimits.min) || !Number.isFinite(settings.temperatureLimits.max) || settings.temperatureLimits.min > settings.temperatureLimits.max || (settings.brightnessThreshold !== null && (typeof settings.brightnessThreshold !== 'number' || !Number.isFinite(settings.brightnessThreshold) || settings.brightnessThreshold < 0 || settings.brightnessThreshold > 100)) || (settings.deskDistance !== undefined && !this.isValidDeskDistance(settings.deskDistance)) || (settings.trendWindow !== undefined && !this.isValidTrendWindow(settings.trendWindow)) || (settings.temperatureTolerance !== undefined && !this.isValidNumber(settings.temperatureTolerance, 0.1, 5)) || (settings.brightnessTolerance !== undefined && !this.isValidNumber(settings.brightnessTolerance, 0.5, 25))) throw new Error('Invalid saved settings');\n            // Settings saved before these fields existed use the defaults.\n            if (settings.deskDistance === undefined) settings.deskDistance = 100;\n            if (settings.trendWindow === undefined) settings.trendWindow = 30;\n            if (settings.temperatureTolerance === undefined) settings.temperatureTolerance = 0.5;\n            if (settings.brightnessTolerance === undefined) settings.brightnessTolerance = 2;\n            if (raw === null) localStorage.setItem(key, JSON.stringify(settings));\n            localStorage.removeItem('studyCoachTemperatureLimits');\n            localStorage.removeItem('studyCoachBrightnessThreshold');\n            return settings;\n        },\n        loadSettings() {\n            try {\n                const settings = this.readSettings();\n                this.min = settings.temperatureLimits.min;\n                this.max = settings.temperatureLimits.max;\n                this.threshold = settings.brightnessThreshold === null ? '' : settings.brightnessThreshold;\n                this.deskDistance = settings.deskDistance;\n                this.trendWindow = settings.trendWindow;\n                this.temperatureTolerance = settings.temperatureTolerance;\n                this.brightnessTolerance = settings.brightnessTolerance;\n                this.sendDeskDistance();\n                this.sendStatisticsSettings();\n            } catch (error) {\n                this.feedback = 'Could not load saved settings. Please save them again.';\n            }\n        },\n        saveSettings() {\n            if (String(this.min).trim() === '' || String(this.max).trim() === '') {\n                this.feedback = 'Enter both temperature limits.';\n                return;\n            }\n            const min = Number(this.min);\n            const max = Number(this.max);\n            if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {\n                this.feedback = 'Enter valid temperature limits with the minimum at or below the maximum.';\n                return;\n            }\n            const rawThreshold = String(this.threshold).trim();\n            const brightnessThreshold = rawThreshold === '' ? null : Number(this.threshold);\n            if (brightnessThreshold !== null && (!Number.isFinite(brightnessThreshold) || brightnessThreshold < 0 || brightnessThreshold > 100)) {\n                this.feedback = 'Enter a brightness threshold from 0 to 100%, or leave it blank.';\n                return;\n            }\n            const deskDistance = String(this.deskDistance).trim() === '' ? NaN : Number(this.deskDistance);\n            if (!this.isValidDeskDistance(deskDistance)) {\n                this.feedback = 'Enter a desk distance from 15 to 190 cm.';\n                return;\n            }\n            const trendWindow = String(this.trendWindow).trim() === '' ? NaN : Number(this.trendWindow);\n            if (!this.isValidTrendWindow(trendWindow)) {\n                this.feedback = 'Enter a trend window from 5 to 120 whole seconds.';\n                return;\n            }\n            const temperatureTolerance = String(this.temperatureTolerance).trim() === '' ? NaN : Number(this.temperatureTolerance);\n            if (!this.isValidNumber(temperatureTolerance, 0.1, 5)) {\n                this.feedback = 'Enter a temperature trend tolerance from 0.1 to 5 °C.';\n                return;\n            }\n            const brightnessTolerance = String(this.brightnessTolerance).trim() === '' ? NaN : Number(this.brightnessTolerance);\n            if (!this.isValidNumber(brightnessTolerance, 0.5, 25)) {\n                this.feedback = 'Enter a brightness trend tolerance from 0.5 to 25 percentage points.';\n                return;\n            }\n            try {\n                const settings = { temperatureLimits: { min, max }, brightnessThreshold, deskDistance, trendWindow, temperatureTolerance, brightnessTolerance };\n                localStorage.setItem('studyCoachSettings', JSON.stringify(settings));\n                localStorage.removeItem('studyCoachTemperatureLimits');\n                localStorage.removeItem('studyCoachBrightnessThreshold');\n                window.dispatchEvent(new Event('study-coach-settings'));\n                this.deskDistance = deskDistance;\n                this.trendWindow = trendWindow;\n                this.temperatureTolerance = temperatureTolerance;\n                this.brightnessTolerance = brightnessTolerance;\n                this.sendDeskDistance();\n                this.sendStatisticsSettings();\n                this.feedback = 'Study settings saved in this browser.';\n            } catch (error) {\n                this.feedback = 'Could not save study settings in this browser.';\n            }\n        },\n        onStorage(event) { if (event.key === 'studyCoachSettings' || event.key === null) this.loadSettings() },\n        onSettings() { this.loadSettings() },\n        resetStatistics() {\n            this.send({ topic: 'reset', reset: true });\n            this.feedback = 'Statistics reset. Settings, the study session and history charts are not affected.';\n        }\n    },\n    mounted() {\n        this.loadSettings();\n        window.addEventListener('storage', this.onStorage);\n        window.addEventListener('study-coach-settings', this.onSettings);\n    },\n    unmounted() {\n        window.removeEventListener('storage', this.onStorage);\n        window.removeEventListener('study-coach-settings', this.onSettings);\n    }\n}\n</script>\n<style>\n.study-settings { display: grid; gap: 18px; padding: 12px 0; }\n.study-settings-description { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #d5d9de; }\n.study-settings label, .study-settings input, .study-settings button { display: block; }\n.study-settings fieldset { border: 1px solid #aaa; border-radius: 4px; padding: 16px; margin: 0; }\n.study-settings legend { padding: 0 4px; }\n.study-settings input { border: 1px solid #666; border-radius: 4px; padding: 6px; margin: 4px 0 12px; width: 100%; }\n.study-settings fieldset p { margin: 4px 0 0; }\n.study-settings button { background: #0d74ce; color: white; border-radius: 4px; padding: 8px; }\n.study-settings .study-statistics > p { margin: 0 0 16px; }\n.study-settings .study-field + .study-field { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e3e7eb; }\n.study-settings .study-field input { margin: 4px 0 6px; }\n.study-settings .study-field p { margin: 0; font-size: 0.85em; color: #555; }\n.study-settings .study-field button { margin-bottom: 6px; }\n.study-settings .study-reset-button { background: #b00020; }\n.study-settings .study-reset-button:hover { background: #8c0019; }\n/* Center the Settings card on the page. */\n#nrdb-ui-group-a1b2c3d4e5f60002 { grid-column: 1 / -1 !important; justify-self: center; width: 100%; max-width: 560px; }\n</style>",
         "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
@@ -674,7 +564,8 @@
         "mode": "link",
         "links": [
             "f2a3b4c5d6e70002",
-            "f2a3b4c5d6e70003"
+            "f2a3b4c5d6e70003",
+            "f2a3b4c5d6e70016"
         ],
         "x": 550,
         "y": 580,
@@ -686,7 +577,7 @@
         "type": "switch",
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80004",
-        "name": "Reset or distance?",
+        "name": "Reset, distance or statistics settings?",
         "property": "topic",
         "propertyType": "msg",
         "rules": [
@@ -699,11 +590,16 @@
                 "t": "eq",
                 "v": "deskDistance",
                 "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "statisticsSettings",
+                "vt": "str"
             }
         ],
         "checkall": "false",
         "repair": false,
-        "outputs": 2,
+        "outputs": 3,
         "x": 310,
         "y": 600,
         "wires": [
@@ -712,6 +608,9 @@
             ],
             [
                 "f2a3b4c5d6e70005"
+            ],
+            [
+                "f2a3b4c5d6e70018"
             ]
         ]
     },
@@ -742,6 +641,32 @@
         ]
     },
     {
+        "id": "f2a3b4c5d6e70018",
+        "type": "change",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80004",
+        "name": "Store statistics settings",
+        "rules": [
+            {
+                "t": "set",
+                "p": "statisticsSettings",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 550,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
         "id": "f2a3b4c5d6e70002",
         "type": "link in",
         "z": "e83fb476e6e4524b",
@@ -754,9 +679,7 @@
         "y": 240,
         "wires": [
             [
-                "f1a2b3c4d5e60003",
-                "f1a2b3c4d5e60007",
-                "f1a2b3c4d5e60008"
+                "f1a2b3c4d5e60009"
             ]
         ],
         "l": true
@@ -774,10 +697,53 @@
         "y": 420,
         "wires": [
             [
-                "f1a2b3c4d5e60006"
+                "f1a2b3c4d5e6000a"
             ]
         ],
         "l": true
+    },
+    {
+        "id": "f2a3b4c5d6e70016",
+        "type": "link in",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80002",
+        "name": "Reset away timer",
+        "links": [
+            "f2a3b4c5d6e70001"
+        ],
+        "x": 880,
+        "y": 80,
+        "wires": [
+            [
+                "08af038d748692f2"
+            ]
+        ],
+        "l": true
+    },
+    {
+        "id": "f2a3b4c5d6e70017",
+        "type": "inject",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80002",
+        "name": "Tick every second",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "tick",
+        "x": 880,
+        "y": 40,
+        "wires": [
+            [
+                "08af038d748692f2"
+            ]
+        ]
     },
     {
         "id": "9f2c6a1d8b3e4570",
@@ -791,7 +757,7 @@
         "order": 1,
         "width": "12",
         "height": "0",
-        "format": "<template>\n    <div class=\"desk-conditions\">\n        <header class=\"desk-conditions-header\">\n            <h2>Desk conditions</h2>\n            <span class=\"desk-presence\" role=\"status\">Presence: {{ presenceReading }}</span>\n        </header>\n\n        <div class=\"desk-sensors\">\n            <section class=\"desk-sensor-panel\" aria-label=\"Temperature conditions\">\n                <div class=\"desk-sensor-heading\">\n                    <h3>Temperature <span role=\"status\"><span v-if=\"temperatureWarning\" class=\"desk-warning\">{{ temperatureWarning }}</span></span></h3>\n                    <strong :style=\"{ color: temperatureColor }\">{{ temperatureReading }}</strong>\n                </div>\n                <p v-if=\"temperature === null\" class=\"desk-note\" role=\"status\">{{ temperatureMessage }}</p>\n                <div v-if=\"temperature !== null\" class=\"desk-meter\">\n                    <div class=\"desk-meter-track\" :style=\"temperatureZoneStyle\" role=\"meter\" aria-label=\"Temperature\" aria-valuemin=\"0\" :aria-valuenow=\"temperatureMeterValue\" aria-valuemax=\"50\" :aria-valuetext=\"temperatureReading\"></div>\n                    <v-tooltip v-model=\"temperatureTooltipOpen\" :text=\"temperatureReading + ' · ' + temperatureMessage\" location=\"top\" :open-on-click=\"false\" open-on-focus :persistent=\"false\" :max-width=\"320\">\n                        <template #activator=\"{ props }\">\n                            <button v-bind=\"props\" @click=\"temperatureTooltipOpen = true\" class=\"desk-pin\" type=\"button\" :style=\"{ left: temperatureMeterValue * 2 + '%' }\" :aria-label=\"temperatureReading + ' · ' + temperatureMessage\">\n                                <span class=\"desk-pin-line\" aria-hidden=\"true\"></span>\n                            </button>\n                        </template>\n                    </v-tooltip>\n                </div>\n                <div v-if=\"temperature !== null\" class=\"desk-meter-scale\"><span>0 °C</span><span>Comfort: {{ min }}–{{ max }} °C</span><span>50 °C</span></div>\n                <p v-if=\"temperature !== null\" class=\"desk-average\">Average (last 10 readings): <strong>{{ formatTemperature(temperatureAverage, 'No reading') }}</strong></p>\n                <p v-if=\"temperature !== null\" class=\"desk-average\">Min (last 10) <strong>{{ formatTemperature(temperatureMin, '–') }}</strong> · Max (last 10) <strong>{{ formatTemperature(temperatureMax, '–') }}</strong></p>\n            </section>\n\n            <section class=\"desk-sensor-panel desk-brightness\" aria-label=\"Brightness conditions\">\n                <div class=\"desk-sensor-heading\">\n                    <h3>Relative brightness <span role=\"status\"><span v-if=\"brightnessWarning\" class=\"desk-warning\">{{ brightnessWarning }}</span></span></h3>\n                    <div class=\"desk-reading\"><strong>{{ brightnessReading }}</strong><span class=\"desk-raw\">Raw ADC: {{ rawReading }} / 1023</span></div>\n                </div>\n                <p v-if=\"brightness === null\" class=\"desk-note\" role=\"status\">{{ brightnessMessage }}</p>\n                <div v-if=\"brightness !== null\" class=\"desk-meter\">\n                    <div class=\"desk-meter-track\" :style=\"brightnessZoneStyle\" role=\"meter\" aria-label=\"Relative brightness\" aria-valuemin=\"0\" :aria-valuenow=\"brightness\" aria-valuemax=\"100\" :aria-valuetext=\"brightnessReading\"></div>\n                    <v-tooltip v-model=\"brightnessTooltipOpen\" :text=\"brightnessReading + ' · ' + brightnessMessage\" location=\"top\" :open-on-click=\"false\" open-on-focus :persistent=\"false\" :max-width=\"320\">\n                        <template #activator=\"{ props }\">\n                            <button v-bind=\"props\" @click=\"brightnessTooltipOpen = true\" class=\"desk-pin\" type=\"button\" :style=\"{ left: brightness + '%' }\" :aria-label=\"brightnessReading + ' · ' + brightnessMessage\">\n                                <span class=\"desk-pin-line\" aria-hidden=\"true\"></span>\n                            </button>\n                        </template>\n                    </v-tooltip>\n                </div>\n                <div v-if=\"brightness !== null\" class=\"desk-meter-scale\"><span>0%</span><span>{{ threshold === null ? 'Minimum not set' : 'Minimum ' + threshold + '%' }}</span><span>100%</span></div>\n                <p v-if=\"brightness !== null\" class=\"desk-average\">Average (last 10 readings): <strong>{{ brightnessAverageReading }}</strong></p>\n            </section>\n        </div>\n\n        <p v-if=\"storageError\" class=\"desk-note\" role=\"alert\">{{ storageError }}</p>\n    </div>\n</template>\n<script>\nexport default {\n    data() {\n        return {\n            min: 18,\n            max: 24,\n            threshold: null,\n            storageError: '',\n            // Latest result from each parallel branch.\n            present: false,\n            temperatureAverage: null,\n            temperatureMin: null,\n            temperatureMax: null,\n            brightnessAverage: null,\n            temperatureTooltipOpen: false,\n            brightnessTooltipOpen: false\n        };\n    },\n    computed: {\n        reading() {\n            if (!this.msg || !this.msg.payload) {\n                return null;\n            }\n            return this.msg.payload;\n        },\n        presenceReading() {\n            if (this.reading === null) {\n                return 'No reading';\n            }\n\n            let status = 'Gone';\n            if (this.present) {\n                status = 'Present';\n            }\n\n            let distance = 'no reading';\n            if (this.reading.distance !== null) {\n                distance = Math.round(this.reading.distance) + ' cm';\n            }\n\n            return status + ' (' + distance + ')';\n        },\n\n        temperature() {\n            if (this.reading === null) {\n                return null;\n            }\n            return this.reading.temperature;\n        },\n        temperatureReading() {\n            return this.formatTemperature(this.temperature, 'No reading');\n        },\n        temperatureWarning() {\n            if (this.temperature === null) {\n                return '';\n            }\n            if (this.temperature < this.min) {\n                return 'Too cold';\n            }\n            if (this.temperature > this.max) {\n                return 'Too hot';\n            }\n            return '';\n        },\n        temperatureColor() {\n            if (this.temperature === null) {\n                return '#555555';\n            }\n            if (this.temperature < this.min) {\n                return '#005eb8';\n            }\n            if (this.temperature > this.max) {\n                return '#b00020';\n            }\n            return '#16713a';\n        },\n        temperatureMessage() {\n            if (this.temperature === null) {\n                return 'Temperature unavailable.';\n            }\n            if (this.temperature < this.min) {\n                return 'Conditions are too cold for studying.';\n            }\n            if (this.temperature > this.max) {\n                return 'Conditions are too hot for studying.';\n            }\n            return 'Temperature is within your acceptable range.';\n        },\n        // The meter shows 0–50 °C.\n        temperatureMeterValue() {\n            return Math.min(50, Math.max(0, this.temperature || 0));\n        },\n        temperatureZoneStyle() {\n            const min = Math.max(0, Math.min(50, this.min)) * 2;\n            const max = Math.max(min, Math.max(0, Math.min(50, this.max)) * 2);\n            return { background: 'linear-gradient(to right, #a8d4f5 0%, #a8d4f5 ' + min + '%, #b1dfbe ' + min + '%, #b1dfbe ' + max + '%, #f4b4bb ' + max + '%, #f4b4bb 100%)' };\n        },\n\n        brightness() {\n            if (this.reading === null) {\n                return null;\n            }\n            return this.reading.lightRelativePercent;\n        },\n        brightnessReading() {\n            if (this.brightness === null) {\n                return 'No reading';\n            }\n            return this.brightness + ' %';\n        },\n        brightnessAverageReading() {\n            if (typeof this.brightnessAverage !== 'number') {\n                return 'No reading';\n            }\n            return this.brightnessAverage.toFixed(1) + ' %';\n        },\n        rawReading() {\n            if (this.reading === null) {\n                return 'No reading';\n            }\n            return this.reading.lightAnalogValue;\n        },\n        brightnessWarning() {\n            if (this.brightness === null || this.threshold === null) {\n                return '';\n            }\n            if (this.brightness < this.threshold) {\n                return 'Too dark';\n            }\n            return '';\n        },\n        brightnessMessage() {\n            if (this.brightness === null) {\n                return 'Brightness unavailable.';\n            }\n            if (this.threshold === null) {\n                return 'Set a minimum brightness in Settings.';\n            }\n            if (this.brightness < this.threshold) {\n                return 'Conditions are too dark for studying.';\n            }\n            return 'Brightness is at or above your minimum.';\n        },\n        brightnessZoneStyle() {\n            if (this.threshold === null) {\n                return { background: '#d1d5db' };\n            }\n            return { background: 'linear-gradient(to right, #d1d5db 0%, #d1d5db ' + this.threshold + '%, #f9e58d ' + this.threshold + '%, #f9e58d 100%)' };\n        }\n    },\n    watch: {\n        // Presence, temperature and brightness arrive as separate messages.\n        // Each one carries the full sensor reading, plus the result of its own branch.\n        msg: {\n            immediate: true,\n            handler(message) {\n                if (!message) {\n                    return;\n                }\n                if ('present' in message) {\n                    this.present = message.present;\n                }\n                if ('temperatureAverage' in message) {\n                    this.temperatureAverage = message.temperatureAverage;\n                    this.temperatureMin = message.temperatureMin;\n                    this.temperatureMax = message.temperatureMax;\n                }\n                if ('brightnessAverage' in message) {\n                    this.brightnessAverage = message.brightnessAverage;\n                }\n            }\n        },\n        temperature(value) {\n            if (value === null) {\n                this.temperatureTooltipOpen = false;\n            }\n        },\n        brightness(value) {\n            if (value === null) {\n                this.brightnessTooltipOpen = false;\n            }\n        }\n    },\n    methods: {\n        formatTemperature(value, missingText) {\n            if (typeof value !== 'number') {\n                return missingText;\n            }\n            return value.toFixed(1) + ' °C';\n        },\n        isValidSettings(settings) {\n            if (!settings || !settings.temperatureLimits) {\n                return false;\n            }\n            const min = settings.temperatureLimits.min;\n            const max = settings.temperatureLimits.max;\n            if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {\n                return false;\n            }\n            const threshold = settings.brightnessThreshold;\n            if (threshold === null) {\n                return true;\n            }\n            return Number.isFinite(threshold) && threshold >= 0 && threshold <= 100;\n        },\n        readSettings() {\n            const key = 'studyCoachSettings';\n            const raw = localStorage.getItem(key);\n            let settings = { temperatureLimits: { min: 18, max: 24 }, brightnessThreshold: null };\n            if (raw !== null) {\n                settings = JSON.parse(raw);\n            }\n            if (!this.isValidSettings(settings)) {\n                throw new Error('Invalid saved settings');\n            }\n            if (raw === null) {\n                localStorage.setItem(key, JSON.stringify(settings));\n            }\n            localStorage.removeItem('studyCoachTemperatureLimits');\n            localStorage.removeItem('studyCoachBrightnessThreshold');\n            return settings;\n        },\n        loadSettings() {\n            try {\n                const settings = this.readSettings();\n                this.min = settings.temperatureLimits.min;\n                this.max = settings.temperatureLimits.max;\n                this.threshold = settings.brightnessThreshold;\n                this.storageError = '';\n            } catch (error) {\n                this.threshold = null;\n                this.storageError = 'Could not load settings. Check Settings.';\n            }\n        },\n        onStorage(event) {\n            if (event.key === 'studyCoachSettings' || event.key === null) {\n                this.loadSettings();\n            }\n        }\n    },\n    mounted() {\n        this.loadSettings();\n        window.addEventListener('storage', this.onStorage);\n        window.addEventListener('study-coach-settings', this.loadSettings);\n    },\n    unmounted() {\n        window.removeEventListener('storage', this.onStorage);\n        window.removeEventListener('study-coach-settings', this.loadSettings);\n    }\n}\n</script>\n<style>\n#nrdb-ui-group-281ea3263f1d3575 { grid-column: 1 / -1 !important; }\n#nrdb-ui-group-281ea3263f1d3575 > .v-card > .v-card-text { padding: 8px 12px; }\n.desk-conditions { display: grid; gap: 6px; }\n.desk-sensors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 6px; }\n.desk-brightness { border-left: 1px solid #e3e7eb; padding-left: 16px; }\n.desk-conditions-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-bottom: 6px; border-bottom: 1px solid #e3e7eb; }\n.desk-conditions-header h2 { margin: 0; font-size: 0.8rem; font-weight: 600; }\n.desk-presence { font-size: 0.7rem; color: #555; }\n.desk-sensor-panel { display: grid; align-content: start; gap: 4px; min-width: 0; }\n.desk-sensor-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }\n.desk-sensor-heading h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; font-size: 0.75rem; font-weight: 500; }\n.desk-reading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }\n.desk-sensor-heading strong { font-size: 0.85rem; }\n.desk-warning { display: inline-block; border-radius: 4px; background: #fff3d4; color: #714b00; padding: 1px 5px; font-size: 0.65rem; }\n.desk-conditions .desk-note { margin: 0; font-size: 0.7rem; }\n.desk-meter { position: relative; margin: 6px 12px; }\n.desk-meter-track { height: 8px; border-radius: 999px; }\n.desk-meter .desk-pin { position: absolute; top: 50%; width: 44px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; transform: translate(-50%, -50%); border: 0; background: transparent; cursor: help; border-radius: 4px; }\n.desk-pin:focus-visible { outline: 2px solid #202833; outline-offset: 2px; }\n.desk-pin-line { display: block; width: 3px; height: 16px; border-radius: 2px; background: #202833; box-shadow: 0 0 0 2px #fff; pointer-events: none; }\n.desk-meter-scale { display: flex; justify-content: space-between; gap: 6px; font-size: 0.65rem; color: #555; }\n.desk-meter-scale span:nth-child(2) { text-align: center; }\n.desk-raw { font-size: 0.65rem; color: #555; }\n.desk-average { margin: 0; font-size: 0.7rem; color: #555; }\n@media (max-width: 767px) {\n    .desk-sensors { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }\n    .desk-brightness { border-left: 0; padding-left: 0; border-top: 1px solid #e3e7eb; padding-top: 8px; }\n}\n</style>\n",
+        "format": "<template>\n    <div class=\"desk-conditions\">\n        <header class=\"desk-conditions-header\">\n            <h2>Desk conditions</h2>\n            <span class=\"desk-presence\"><span role=\"status\">{{ presenceStatus }}</span><span v-if=\"awayDuration !== null\"> for {{ awayDuration }}</span> · {{ distanceReading }}</span>\n        </header>\n\n        <div class=\"desk-sensors\">\n            <section class=\"desk-sensor-panel\" aria-label=\"Temperature conditions\">\n                <div class=\"desk-sensor-heading\">\n                    <h3>Temperature <span role=\"status\"><span v-if=\"temperatureWarning\" class=\"desk-warning\">{{ temperatureWarning }}</span></span></h3>\n                    <strong :style=\"{ color: temperatureColor }\">{{ temperatureReading }}</strong>\n                </div>\n                <p v-if=\"temperature === null\" class=\"desk-note\" role=\"status\">{{ temperatureMessage }}</p>\n                <div v-if=\"temperature !== null\" class=\"desk-meter\">\n                    <div class=\"desk-meter-track\" :style=\"temperatureZoneStyle\" role=\"meter\" aria-label=\"Temperature\" aria-valuemin=\"0\" :aria-valuenow=\"temperatureMeterValue\" aria-valuemax=\"50\" :aria-valuetext=\"temperatureReading\"></div>\n                    <v-tooltip v-model=\"temperatureTooltipOpen\" :text=\"temperatureReading + ' · ' + temperatureMessage\" location=\"top\" :open-on-click=\"false\" open-on-focus :persistent=\"false\" :max-width=\"320\">\n                        <template #activator=\"{ props }\">\n                            <button v-bind=\"props\" @click=\"temperatureTooltipOpen = true\" class=\"desk-pin\" type=\"button\" :style=\"{ left: temperatureMeterValue * 2 + '%' }\" :aria-label=\"temperatureReading + ' · ' + temperatureMessage\">\n                                <span class=\"desk-pin-line\" aria-hidden=\"true\"></span>\n                            </button>\n                        </template>\n                    </v-tooltip>\n                </div>\n                <div v-if=\"temperature !== null\" class=\"desk-meter-scale\"><span>0 °C</span><span>Comfort: {{ min }}–{{ max }} °C</span><span>50 °C</span></div>\n                <div class=\"desk-stats\" :class=\"{ 'desk-stats-stale': temperatureStatsStale }\">\n                    <p class=\"desk-average\">Moving average ({{ sampleText(temperatureStats) }}): <strong>{{ formatTemperature(temperatureStats.average, 'Collecting data') }}</strong></p>\n                    <p class=\"desk-average\">Trend: <strong><span aria-hidden=\"true\">{{ trendArrow(temperatureStats, temperatureStatsStale) }}</span> {{ trendText(temperatureStats, temperatureStatsStale, formatTemperatureChange) }}</strong></p>\n                    <p class=\"desk-average\">Min <strong>{{ formatTemperature(temperatureStats.min, '–') }}</strong> · Max <strong>{{ formatTemperature(temperatureStats.max, '–') }}</strong></p>\n                    <p v-if=\"temperatureStatsStale\" class=\"desk-note\" role=\"status\">Statistics are stale: no valid temperature for 10 seconds. They restart when data returns.</p>\n                </div>\n            </section>\n\n            <section class=\"desk-sensor-panel desk-brightness\" aria-label=\"Brightness conditions\">\n                <div class=\"desk-sensor-heading\">\n                    <h3>Relative brightness <span role=\"status\"><span v-if=\"brightnessWarning\" class=\"desk-warning\">{{ brightnessWarning }}</span></span></h3>\n                    <div class=\"desk-reading\"><strong>{{ brightnessReading }}</strong><span class=\"desk-raw\">Raw ADC: {{ rawReading }} / 1023</span></div>\n                </div>\n                <p v-if=\"brightness === null\" class=\"desk-note\" role=\"status\">{{ brightnessMessage }}</p>\n                <div v-if=\"brightness !== null\" class=\"desk-meter\">\n                    <div class=\"desk-meter-track\" :style=\"brightnessZoneStyle\" role=\"meter\" aria-label=\"Relative brightness\" aria-valuemin=\"0\" :aria-valuenow=\"brightness\" aria-valuemax=\"100\" :aria-valuetext=\"brightnessReading\"></div>\n                    <v-tooltip v-model=\"brightnessTooltipOpen\" :text=\"brightnessReading + ' · ' + brightnessMessage\" location=\"top\" :open-on-click=\"false\" open-on-focus :persistent=\"false\" :max-width=\"320\">\n                        <template #activator=\"{ props }\">\n                            <button v-bind=\"props\" @click=\"brightnessTooltipOpen = true\" class=\"desk-pin\" type=\"button\" :style=\"{ left: brightness + '%' }\" :aria-label=\"brightnessReading + ' · ' + brightnessMessage\">\n                                <span class=\"desk-pin-line\" aria-hidden=\"true\"></span>\n                            </button>\n                        </template>\n                    </v-tooltip>\n                </div>\n                <div v-if=\"brightness !== null\" class=\"desk-meter-scale\"><span>0%</span><span>{{ threshold === null ? 'Minimum not set' : 'Minimum ' + threshold + '%' }}</span><span>100%</span></div>\n                <div class=\"desk-stats\" :class=\"{ 'desk-stats-stale': brightnessStatsStale }\">\n                    <p class=\"desk-average\">Moving average ({{ sampleText(brightnessStats) }}): <strong>{{ brightnessAverageReading }}</strong></p>\n                    <p class=\"desk-average\">Trend: <strong><span aria-hidden=\"true\">{{ trendArrow(brightnessStats, brightnessStatsStale) }}</span> {{ trendText(brightnessStats, brightnessStatsStale, formatBrightnessChange) }}</strong></p>\n                    <p v-if=\"brightnessStatsStale\" class=\"desk-note\" role=\"status\">Statistics are stale: no valid brightness for 10 seconds. They restart when data returns.</p>\n                </div>\n            </section>\n        </div>\n\n        <p v-if=\"storageError\" class=\"desk-note\" role=\"alert\">{{ storageError }}</p>\n    </div>\n</template>\n<script>\nexport default {\n    data() {\n        return {\n            min: 18,\n            max: 24,\n            threshold: null,\n            storageError: '',\n            // Latest sensor reading and the latest result from each parallel branch.\n            reading: null,\n            presence: 'unknown',\n            awaySecs: null,\n            presenceReceivedAt: null,\n            temperatureStats: { samples: 0, windowSize: 10, trendSamples: 0, trendWindowSize: 30, average: null, min: null, max: null, trend: null, change: null },\n            temperatureStatsReceivedAt: null,\n            brightnessStats: { samples: 0, windowSize: 10, trendSamples: 0, trendWindowSize: 30, average: null, min: null, max: null, trend: null, change: null },\n            brightnessStatsReceivedAt: null,\n            // Updated every second so durations and stale checks stay current.\n            now: Date.now(),\n            clock: null,\n            temperatureTooltipOpen: false,\n            brightnessTooltipOpen: false\n        };\n    },\n    computed: {\n        presenceStatus() {\n            // Without a presence result for 10 seconds, presence is unknown.\n            if (this.presenceReceivedAt === null || this.now - this.presenceReceivedAt > 10000 || this.presence === 'unknown') {\n                return 'Presence unknown';\n            }\n            if (this.presence === 'present') {\n                return 'At desk';\n            }\n            return 'Away';\n        },\n        awayDuration() {\n            if (this.presenceStatus !== 'Away' || typeof this.awaySecs !== 'number') {\n                return null;\n            }\n            // Node-RED counts the seconds, so every dashboard shows the same value.\n            return this.formatDuration(this.awaySecs);\n        },\n        distanceReading() {\n            if (this.reading === null || this.reading.distance === null) {\n                return 'no distance reading';\n            }\n            return Math.round(this.reading.distance) + ' cm';\n        },\n        temperatureStatsStale() {\n            return this.temperatureStatsReceivedAt !== null && this.now - this.temperatureStatsReceivedAt > 10000;\n        },\n        brightnessStatsStale() {\n            return this.brightnessStatsReceivedAt !== null && this.now - this.brightnessStatsReceivedAt > 10000;\n        },\n\n        temperature() {\n            if (this.reading === null) {\n                return null;\n            }\n            return this.reading.temperature;\n        },\n        temperatureReading() {\n            return this.formatTemperature(this.temperature, 'No reading');\n        },\n        temperatureWarning() {\n            if (this.temperature === null) {\n                return '';\n            }\n            if (this.temperature < this.min) {\n                return 'Too cold';\n            }\n            if (this.temperature > this.max) {\n                return 'Too hot';\n            }\n            return '';\n        },\n        temperatureColor() {\n            if (this.temperature === null) {\n                return '#555555';\n            }\n            if (this.temperature < this.min) {\n                return '#005eb8';\n            }\n            if (this.temperature > this.max) {\n                return '#b00020';\n            }\n            return '#16713a';\n        },\n        temperatureMessage() {\n            if (this.temperature === null) {\n                return 'Temperature unavailable.';\n            }\n            if (this.temperature < this.min) {\n                return 'Conditions are too cold for studying.';\n            }\n            if (this.temperature > this.max) {\n                return 'Conditions are too hot for studying.';\n            }\n            return 'Temperature is within your acceptable range.';\n        },\n        // The meter shows 0–50 °C.\n        temperatureMeterValue() {\n            return Math.min(50, Math.max(0, this.temperature || 0));\n        },\n        temperatureZoneStyle() {\n            const min = Math.max(0, Math.min(50, this.min)) * 2;\n            const max = Math.max(min, Math.max(0, Math.min(50, this.max)) * 2);\n            return { background: 'linear-gradient(to right, #a8d4f5 0%, #a8d4f5 ' + min + '%, #b1dfbe ' + min + '%, #b1dfbe ' + max + '%, #f4b4bb ' + max + '%, #f4b4bb 100%)' };\n        },\n\n        brightness() {\n            if (this.reading === null) {\n                return null;\n            }\n            return this.reading.lightRelativePercent;\n        },\n        brightnessReading() {\n            if (this.brightness === null) {\n                return 'No reading';\n            }\n            return this.brightness + ' %';\n        },\n        brightnessAverageReading() {\n            if (typeof this.brightnessStats.average !== 'number') {\n                return 'Collecting data';\n            }\n            return this.brightnessStats.average.toFixed(1) + ' %';\n        },\n        rawReading() {\n            if (this.reading === null) {\n                return 'No reading';\n            }\n            return this.reading.lightAnalogValue;\n        },\n        brightnessWarning() {\n            if (this.brightness === null || this.threshold === null) {\n                return '';\n            }\n            if (this.brightness < this.threshold) {\n                return 'Too dark';\n            }\n            return '';\n        },\n        brightnessMessage() {\n            if (this.brightness === null) {\n                return 'Brightness unavailable.';\n            }\n            if (this.threshold === null) {\n                return 'Set a minimum brightness in Settings.';\n            }\n            if (this.brightness < this.threshold) {\n                return 'Conditions are too dark for studying.';\n            }\n            return 'Brightness is at or above your minimum.';\n        },\n        brightnessZoneStyle() {\n            if (this.threshold === null) {\n                return { background: '#d1d5db' };\n            }\n            return { background: 'linear-gradient(to right, #d1d5db 0%, #d1d5db ' + this.threshold + '%, #f9e58d ' + this.threshold + '%, #f9e58d 100%)' };\n        }\n    },\n    watch: {\n        // Presence, temperature and brightness arrive as separate messages.\n        // Each one carries the full sensor reading, plus the result of its own branch.\n        msg: {\n            immediate: true,\n            handler(message) {\n                if (!message) {\n                    return;\n                }\n                const now = Date.now();\n                this.now = now;\n                // Reset results have no sensor reading.\n                if (message.payload && typeof message.payload === 'object') {\n                    this.reading = message.payload;\n                }\n                if ('presence' in message) {\n                    this.presence = message.presence;\n                    this.awaySecs = message.awaySecs;\n                    this.presenceReceivedAt = now;\n                }\n                if (message.temperatureStats) {\n                    this.temperatureStats = message.temperatureStats;\n                    this.temperatureStatsReceivedAt = now;\n                }\n                if (message.brightnessStats) {\n                    this.brightnessStats = message.brightnessStats;\n                    this.brightnessStatsReceivedAt = now;\n                }\n            }\n        },\n        temperature(value) {\n            if (value === null) {\n                this.temperatureTooltipOpen = false;\n            }\n        },\n        brightness(value) {\n            if (value === null) {\n                this.brightnessTooltipOpen = false;\n            }\n        }\n    },\n    methods: {\n        formatTemperature(value, missingText) {\n            if (typeof value !== 'number') {\n                return missingText;\n            }\n            return value.toFixed(1) + ' °C';\n        },\n        formatTemperatureChange(change) {\n            return (change > 0 ? '+' : '') + change.toFixed(1) + ' °C';\n        },\n        formatBrightnessChange(change) {\n            return (change > 0 ? '+' : '') + change.toFixed(1) + ' points';\n        },\n        formatDuration(totalSeconds) {\n            const hours = Math.floor(totalSeconds / 3600);\n            const minutes = String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0');\n            const seconds = String(totalSeconds % 60).padStart(2, '0');\n            if (hours > 0) {\n                return hours + ':' + minutes + ':' + seconds;\n            }\n            return minutes + ':' + seconds;\n        },\n        sampleText(stats) {\n            if (stats.samples === stats.windowSize) {\n                return 'last ' + stats.windowSize + ' samples, 1 per second';\n            }\n            return stats.samples + ' of ' + stats.windowSize + ' samples';\n        },\n        trendArrow(stats, stale) {\n            if (stale) {\n                return '';\n            }\n            return { rising: '↑', falling: '↓', stable: '→' }[stats.trend] || '';\n        },\n        // The trend describes the direction of the readings, not whether conditions are good.\n        trendText(stats, stale, formatChange) {\n            if (stale) {\n                return 'Stale';\n            }\n            if (stats.trend === null) {\n                return 'Collecting data (' + stats.trendSamples + '/' + stats.trendWindowSize + ')';\n            }\n            const label = { rising: 'Rising', falling: 'Falling', stable: 'Stable' }[stats.trend];\n            return label + ' (' + formatChange(stats.change) + ')';\n        },\n        isValidSettings(settings) {\n            if (!settings || !settings.temperatureLimits) {\n                return false;\n            }\n            const min = settings.temperatureLimits.min;\n            const max = settings.temperatureLimits.max;\n            if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {\n                return false;\n            }\n            const threshold = settings.brightnessThreshold;\n            if (threshold === null) {\n                return true;\n            }\n            return Number.isFinite(threshold) && threshold >= 0 && threshold <= 100;\n        },\n        readSettings() {\n            const key = 'studyCoachSettings';\n            const raw = localStorage.getItem(key);\n            let settings = { temperatureLimits: { min: 18, max: 24 }, brightnessThreshold: null };\n            if (raw !== null) {\n                settings = JSON.parse(raw);\n            }\n            if (!this.isValidSettings(settings)) {\n                throw new Error('Invalid saved settings');\n            }\n            if (raw === null) {\n                localStorage.setItem(key, JSON.stringify(settings));\n            }\n            localStorage.removeItem('studyCoachTemperatureLimits');\n            localStorage.removeItem('studyCoachBrightnessThreshold');\n            return settings;\n        },\n        loadSettings() {\n            try {\n                const settings = this.readSettings();\n                this.min = settings.temperatureLimits.min;\n                this.max = settings.temperatureLimits.max;\n                this.threshold = settings.brightnessThreshold;\n                this.storageError = '';\n            } catch (error) {\n                this.threshold = null;\n                this.storageError = 'Could not load settings. Check Settings.';\n            }\n        },\n        onStorage(event) {\n            if (event.key === 'studyCoachSettings' || event.key === null) {\n                this.loadSettings();\n            }\n        }\n    },\n    mounted() {\n        this.clock = setInterval(() => {\n            this.now = Date.now();\n        }, 1000);\n        this.loadSettings();\n        window.addEventListener('storage', this.onStorage);\n        window.addEventListener('study-coach-settings', this.loadSettings);\n    },\n    unmounted() {\n        clearInterval(this.clock);\n        window.removeEventListener('storage', this.onStorage);\n        window.removeEventListener('study-coach-settings', this.loadSettings);\n    }\n}\n</script>\n<style>\n#nrdb-ui-group-281ea3263f1d3575 { grid-column: 1 / -1 !important; }\n#nrdb-ui-group-281ea3263f1d3575 > .v-card > .v-card-text { padding: 8px 12px; }\n.desk-conditions { display: grid; gap: 6px; }\n.desk-sensors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 6px; }\n.desk-brightness { border-left: 1px solid #e3e7eb; padding-left: 16px; }\n.desk-conditions-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-bottom: 6px; border-bottom: 1px solid #e3e7eb; }\n.desk-conditions-header h2 { margin: 0; font-size: 0.8rem; font-weight: 600; }\n.desk-presence { font-size: 0.7rem; color: #555; }\n.desk-sensor-panel { display: grid; align-content: start; gap: 4px; min-width: 0; }\n.desk-sensor-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }\n.desk-sensor-heading h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; font-size: 0.75rem; font-weight: 500; }\n.desk-reading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }\n.desk-sensor-heading strong { font-size: 0.85rem; }\n.desk-warning { display: inline-block; border-radius: 4px; background: #fff3d4; color: #714b00; padding: 1px 5px; font-size: 0.65rem; }\n.desk-conditions .desk-note { margin: 0; font-size: 0.7rem; }\n.desk-meter { position: relative; margin: 6px 12px; }\n.desk-meter-track { height: 8px; border-radius: 999px; }\n.desk-meter .desk-pin { position: absolute; top: 50%; width: 44px; height: 28px; display: flex; align-items: center; justify-content: center; padding: 0; transform: translate(-50%, -50%); border: 0; background: transparent; cursor: help; border-radius: 4px; }\n.desk-pin:focus-visible { outline: 2px solid #202833; outline-offset: 2px; }\n.desk-pin-line { display: block; width: 3px; height: 16px; border-radius: 2px; background: #202833; box-shadow: 0 0 0 2px #fff; pointer-events: none; }\n.desk-meter-scale { display: flex; justify-content: space-between; gap: 6px; font-size: 0.65rem; color: #555; }\n.desk-meter-scale span:nth-child(2) { text-align: center; }\n.desk-raw { font-size: 0.65rem; color: #555; }\n.desk-average { margin: 0; font-size: 0.7rem; color: #555; }\n.desk-stats { display: grid; gap: 2px; }\n.desk-stats-stale .desk-average { color: #888; }\n@media (max-width: 767px) {\n    .desk-sensors { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }\n    .desk-brightness { border-left: 0; padding-left: 0; border-top: 1px solid #e3e7eb; padding-top: 8px; }\n}\n</style>\n",
         "noerr": 0,
         "storeOutMessages": true,
         "passthru": false,
@@ -1092,7 +1058,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1100,
+        "x": 1540,
         "y": 60,
         "wires": [],
         "l": true
@@ -1107,7 +1073,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 2140,
+        "x": 1760,
         "y": 180,
         "wires": [],
         "l": true
@@ -1137,7 +1103,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1690,
+        "x": 1760,
         "y": 360,
         "wires": [],
         "l": true

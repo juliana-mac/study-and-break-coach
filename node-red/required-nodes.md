@@ -7,7 +7,6 @@ the nodes that come with Node-RED (`function`, `inject`, `switch`, `change`).
 | --- | --- | --- |
 | [`@flowfuse/node-red-dashboard`](https://flows.nodered.org/node/@flowfuse/node-red-dashboard) (Dashboard 2) | `ui-base`, `ui-theme`, `ui-page`, `ui-group`, `ui-template`, `ui-chart` | Dashboard pages, sensor panels and history charts |
 | [`node-red-node-serialport`](https://flows.nodered.org/node/node-red-node-serialport) | `serial in`, `serial out`, `serial-port` | Reads sensor JSON from the Arduino and sends the timer to its LCD |
-| [`node-red-node-smooth`](https://flows.nodered.org/node/node-red-node-smooth) | `smooth` | Temperature average/minimum/maximum and brightness average over the last 10 valid readings |
 
 Dashboard 2 is not the old `node-red-dashboard` (version 1) package. Do not
 install both.
@@ -25,13 +24,13 @@ Run the command in your Node-RED user directory, then restart Node-RED.
 
 ```powershell
 cd $env:USERPROFILE\.node-red
-npm install @flowfuse/node-red-dashboard node-red-node-serialport node-red-node-smooth
+npm install @flowfuse/node-red-dashboard node-red-node-serialport
 ```
 
 To install only one package, list just that one, for example:
 
 ```powershell
-npm install node-red-node-smooth
+npm install node-red-node-serialport
 ```
 
 After restarting Node-RED, import or open the flow. The dashboard is at
