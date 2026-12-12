@@ -1,0 +1,121 @@
+# Hardware setup
+
+This guide lists the parts and explains how to wire them to the Arduino Uno.
+To upload the sketch afterwards, see the [Arduino setup guide](../arduino/README.md).
+
+## Parts
+
+| Part | Quantity | Used for |
+| --- | --- | --- |
+| Arduino Uno + USB cable | 1 | Runs the sketch and connects to Node-RED |
+| Breadboard | 1 | Shares 5V and GND between the parts |
+| Jumper wires | About 30 | Connections |
+| HC-SR04 ultrasonic sensor | 1 | Desk presence (distance) |
+| DHT11 temperature sensor | 1 | Desk temperature |
+| Photoresistor (LDR) | 1 | Relative desk brightness |
+| 10 kΩ resistor | 1 | Voltage divider with the LDR |
+| 16×2 LCD (HD44780, parallel, not I²C) | 1 | Timer and live readings |
+| 10 kΩ potentiometer | 1 | LCD contrast |
+| Resistor for the LCD backlight (for example 220 Ω) | 1 | Only if your LCD module needs one |
+
+The IR receiver, remote, RGB LED and buzzer described in the
+[project concept](project-concept.md#4-components-and-their-role) are planned.
+The current sketch does not use them yet.
+
+## Wiring instructions
+
+Unplug the USB cable while you wire. Use the diagram as a visual reference and the tables below for the exact pins.
+
+![Wiring diagram v3](wiring-diagrams/wiring-diagram-v3.png)
+
+Notes on the diagram:
+
+- Tinkercad has no DHT11, so the diagram shows a different temperature sensor in its place. Wire the DHT11 as described in step 3.
+- The IR receiver and remote in the diagram are planned and not used by the sketch yet.
+- Earlier versions of the diagram are in [`wiring-diagrams`](wiring-diagrams/).
+
+### 1. Power rails
+
+1. Connect Arduino **5V** to the breadboard's **+** rail.
+2. Connect Arduino **GND** to the breadboard's **−** rail.
+
+Every "5V" and "GND" below means these rails.
+
+### 2. HC-SR04 ultrasonic sensor
+
+| HC-SR04 pin | Connect to |
+| --- | --- |
+| VCC | 5V |
+| TRIG | D12 |
+| ECHO | D13 |
+| GND | GND |
+
+Point the sensor at the place where the student sits.
+
+### 3. DHT11 temperature sensor
+
+| DHT11 pin | Connect to |
+| --- | --- |
+| VCC | 5V |
+| DATA | D9 |
+| GND | GND |
+
+A bare DHT11 (without a module board) needs a 10 kΩ pull-up resistor between DATA and VCC. Modules usually have one built in.
+
+### 4. LDR brightness sensor
+
+The LDR and the 10 kΩ resistor form a voltage divider. The point where they meet is the **junction**.
+
+| Connection | From | To |
+| --- | --- | --- |
+| LDR | 5V | Junction |
+| 10 kΩ resistor | Junction | GND |
+| Signal wire | Junction | A1 |
+
+More light gives a higher reading on A1.
+
+### 5. 16×2 LCD (4-bit mode)
+
+| LCD pin | Connect to |
+| --- | --- |
+| VSS | GND |
+| VDD | 5V |
+| VO (contrast) | Middle pin of the potentiometer |
+| RS | D7 |
+| R/W | GND |
+| E (enable) | D6 |
+| D0–D3 | Not connected |
+| D4 | D5 |
+| D5 | D4 |
+| D6 | D3 |
+| D7 | D2 |
+| A (backlight +) | 5V, through a resistor if your module needs one |
+| K (backlight −) | GND |
+
+Connect the potentiometer's outer pins to 5V and GND. Turn it to adjust the contrast.
+
+### Pin summary
+
+| Arduino pin | Connected to |
+| --- | --- |
+| D2, D3, D4, D5 | LCD D7, D6, D5, D4 |
+| D6 | LCD E |
+| D7 | LCD RS |
+| D9 | DHT11 DATA |
+| D12 | HC-SR04 TRIG |
+| D13 | HC-SR04 ECHO |
+| A1 | LDR junction |
+
+These pins match [`Sensors.cpp`](../arduino/Sensors.cpp) and [`LcdDisplay.cpp`](../arduino/LcdDisplay.cpp). If you change a pin, change it in both the code and this guide.
+
+## Wiring problems
+
+After uploading the sketch, use the checks in the [Arduino setup guide](../arduino/README.md#check-the-output). If a reading is wrong:
+
+| Problem | Check |
+| --- | --- |
+| Distance is always `null` | TRIG on D12, ECHO on D13, and the 5V and GND connections. Nothing may be within range. |
+| Temperature is always `null` | DHT11 DATA on D9, VCC and GND. Add a pull-up resistor for a bare DHT11. |
+| Brightness percentage is `null` (raw value 0 or 1023) | The LDR, the 10 kΩ resistor and the A1 wire at the junction. |
+| LCD is blank or shows solid blocks | Turn the contrast potentiometer, then check the LCD pins above. |
+| LCD backlight is off | Backlight pins A and K. |

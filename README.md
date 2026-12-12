@@ -1,40 +1,50 @@
-## Study & Break Coach
-
-Tier 2: (max. 20/20)
+# Study & Break Coach
 
 ## Concept
-**The Study & Break Coach (Tier 2)** helps students follow a study routine at their desk. An ultrasonic sensor estimates desk attendance, pausing study-time counting after a sustained absence; it measures attendance, not concentration or computer screen time. A DHT11 and an LDR provide advisory temperature and relative-brightness readings. Students can choose a saved routine or configure a one-off session in the Node-RED dashboard, then use the IR remote for simple controls. The Arduino gives local feedback with its LCD, RGB LED and buzzer. The dashboard shows live sensor information, study-time statistics and a seven-day history over a USB serial connection.
 
-On the dashboard's **Settings** page, set the minimum and maximum acceptable
-temperatures. The default range is 18–24 °C, inclusive. Home shows blue for
-too cold, green for acceptable, and red for too hot. Settings are saved in
-the current browser's local storage; clearing browser data removes them. The
-DHT11 is accurate to approximately ±2 °C, so this advice is approximate.
+The Study & Break Coach helps students follow a study routine at their desk. An
+Arduino Uno uses an ultrasonic sensor to detect desk presence and a DHT11 and
+photoresistor to monitor temperature and relative brightness. A Node-RED
+dashboard provides study and break timers, live desk conditions, sensor
+statistics and history. The LCD shows the timer and current sensor readings;
+the IR remote provides simple routine controls. The coach pauses counted study
+time after a sustained absence. It estimates desk attendance only—it does not
+measure concentration or computer screen time. Temperature and brightness
+readings are advisory, not calibrated measurements.
 
-The Settings page also sets the **desk distance** (default 100 cm, allowed
-15–190 cm). You count as present when the ultrasonic sensor measures less than
-this distance. The browser sends the distance to Node-RED when you save and
-whenever the Settings page opens. After Node-RED restarts, 100 cm is used
-until the Settings page is opened.
+## Tier
 
-Home shows **live statistics** for temperature and relative brightness: a
-moving average and a trend (↑ rising, ↓ falling or → stable). Readings are
-sampled at most once per second. The moving average uses the newest 10
-samples. The trend compares the newest half of the **trend window** (default 30
-seconds, configurable from 5 to 120 on the Settings page) with the older half.
-If the halves differ by less than the **trend tolerance**, the trend is stable.
-Both tolerances are set on the Settings page: temperature 0.1–5 °C (default
-0.5 °C) and brightness 0.5–25 percentage points (default 2). A short window
-reacts quickly; a longer window notices slow changes, such as cooling, but
-reacts later. While you are away,
-the presence indicator shows how long the current absence has lasted, counted
-by Node-RED once per second. A missed ultrasonic echo keeps the last confirmed
-presence; after 10 seconds without valid data, the statistics are marked stale
-and presence becomes unknown. **Reset statistics** on the Settings page clears
-the statistics and restarts the away timer, without changing settings, the
-study session or the history charts.
+**Tier 2** (maximum 20/20).
 
-## Arduino sketch
+## Live statistics
 
-Start with [`arduino.ino`](arduino/arduino.ino) to follow the program, or see the
-[Arduino setup guide](arduino/README.md) for wiring and upload instructions.
+- **Temperature and brightness moving averages:** the latest 10 samples,
+  sampled once per second, smooth sensor noise and make gradual changes easier
+  to see.
+- **Temperature minimum and maximum:** the same 10-sample window shows the
+  recent temperature range.
+- **Temperature and brightness trends:** rising, falling or stable arrows show
+  the direction of change, helping students notice warming, cooling,
+  brightening or dimming. The trend window (5–120 seconds) and each sensor's
+  stability tolerance are configurable in Settings.
+- **Current away duration:** counts the student's uninterrupted absence, so
+  they can see how long they have been away from the desk.
+
+## Run it
+
+1. **Wire the hardware** using the [parts list and wiring guide](docs/hardware-setup.md).
+2. **Upload the Arduino sketch:** install the [Arduino IDE](https://www.arduino.cc/en/software) and the **DHT sensor library** by Adafruit. Open `arduino/arduino.ino`, choose **Arduino Uno** and its USB **COM port**, then upload. `LiquidCrystal` is included with the Arduino IDE. See the [Arduino setup guide](arduino/README.md).
+3. **Install Node-RED packages** in your Node-RED user directory:
+
+   ```powershell
+   cd $env:USERPROFILE\.node-red
+   npm install @flowfuse/node-red-dashboard node-red-node-serialport
+   ```
+
+   The current flow uses built-in Function nodes for live statistics, so
+   `node-red-node-smooth` is not required.
+
+4. **Set the serial port:** edit the `COM3` serial-port setting in `node-red/flows.json` to match the Arduino port. Use the same port selected in the Arduino IDE, and close Serial Monitor before starting Node-RED.
+5. **Start the flow** from the repository root with `npm start`. Open the dashboard at <http://localhost:1880/dashboard>.
+
+For the full documentation index, see [`docs/README.md`](docs/README.md).

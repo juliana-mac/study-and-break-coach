@@ -4,8 +4,8 @@
 #include <DHT.h>
 
 namespace {
-constexpr uint8_t ULTRASONIC_TRIGGER_PIN = 10;
-constexpr uint8_t ULTRASONIC_ECHO_PIN = 11;
+constexpr uint8_t ULTRASONIC_TRIGGER_PIN = 12;
+constexpr uint8_t ULTRASONIC_ECHO_PIN = 13;
 
 /**
  * Request a measurement from the HC-SR04 with a 10 us HIGH pulse on TRIG,
