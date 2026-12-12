@@ -100,6 +100,26 @@ void buildLcdSensorText(const LcdSensorCache &cache, unsigned long nowMs, char *
 }
 
 /**
+ * @brief Build the LCD's timer row, for example "Ongoing: 25:00".
+ * @param timer Latest timer state and clock from Node-RED.
+ * @param text Destination buffer, at least one LCD row plus the terminator.
+ * @param capacity Size of that buffer, including the string terminator.
+ */
+void buildLcdTimerText(const TimerStatus &timer, char *text, size_t capacity) {
+  switch (timer.state) {
+    case TimerState::Ongoing:
+      snprintf(text, capacity, "Ongoing: %02u:%02u", timer.minutes, timer.seconds);
+      break;
+    case TimerState::Paused:
+      snprintf(text, capacity, "Paused: %02u:%02u", timer.minutes, timer.seconds);
+      break;
+    case TimerState::NoSession:
+      snprintf(text, capacity, "No session");
+      break;
+  }
+}
+
+/**
  * @brief Write one LCD row only when its visible text has changed.
  *
  * Short text is padded with spaces to erase old characters. Long text is cut
@@ -129,15 +149,17 @@ void initializeLcdDisplay() {
   lcd.begin(LCD_COLUMN_COUNT, LCD_ROW_COUNT);
 }
 
-void updateLcdDisplay(const SensorReadings &readings, const char *timerText) {
+void updateLcdDisplay(const SensorReadings &readings, const TimerStatus &timer) {
   constexpr uint8_t LCD_TIMER_ROW = 0;
   constexpr uint8_t LCD_SENSOR_ROW = 1;
   // Static keeps the last readings between calls without exposing global state.
   static LcdSensorCache cache;
   const unsigned long nowMs = millis();
+  char timerText[LCD_COLUMN_COUNT + 1];
   char sensorText[LCD_SENSOR_TEXT_CAPACITY];
 
   cacheValidLcdReadings(cache, readings, nowMs);
+  buildLcdTimerText(timer, timerText, sizeof(timerText));
   buildLcdSensorText(cache, nowMs, sensorText, sizeof(sensorText));
   writeLcdRowIfChanged(LCD_TIMER_ROW, timerText);
   writeLcdRowIfChanged(LCD_SENSOR_ROW, sensorText);

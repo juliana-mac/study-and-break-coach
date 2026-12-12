@@ -65,7 +65,9 @@ Every routine, saved or ad hoc, uses the same settings:
 
 The remote complements the dashboard. Profile creation and editing, ad hoc setup, thresholds, history and statistics resets stay on the dashboard. Once an ad hoc routine has been launched there, the remote can control it.
 
-| Remote button | Action |
+**Current sketch:** Play/Pause pauses or resumes an active session. Func/Stop immediately stops the routine. Both do nothing when no session is active. The remaining controls and confirmation behavior below are planned, not implemented.
+
+| Planned remote button | Action |
 | --- | --- |
 | Up / Down | Browse saved profiles before starting; show the selection on the dashboard |
 | Play | Start the selected profile, resume a manually paused session, or confirm the next study session; requires the student to be detected at the desk |
@@ -82,7 +84,7 @@ The remote complements the dashboard. Profile creation and editing, ad hoc setup
 - A pending confirmation expires after five seconds or is cancelled by a phase change or another mapped action. The other action keeps its normal meaning; unmapped buttons are ignored.
 - A single brief chirp acknowledges an accepted action or confirmation request. The dashboard shows the selection, pending request or resulting state. An unavailable mapped action shows an explanation without a success chirp.
 - Held buttons must not repeatedly start, pause or confirm actions, or produce repeated acknowledgement chirps.
-- The **LCD shows the timer and live readings**. Row 1 is the remaining time; row 2 is the current temperature, relative brightness and distance (for example `21.2C 38% 16cm`). It shows no profile menus, action feedback, confirmations or break suggestions; using these controls requires looking at the dashboard.
+- The **LCD shows the timer and live readings**. Row 1 is the session state and remaining time (`No session`, `Ongoing: 25:00` or `Paused: 25:00`); row 2 is the current temperature, relative brightness and distance (for example `21.2C 38% 16cm`). It shows no profile menus, action feedback, confirmations or break suggestions; using these controls requires looking at the dashboard.
 
 ### Presence detection
 

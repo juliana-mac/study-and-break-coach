@@ -17,8 +17,9 @@ To upload the sketch afterwards, see the [Arduino setup guide](../arduino/README
 | 16×2 LCD (HD44780, parallel, not I²C) | 1 | Timer and live readings |
 | 10 kΩ potentiometer | 1 | LCD contrast |
 | Resistor for the LCD backlight (for example 220 Ω) | 1 | Only if your LCD module needs one |
+| IR receiver module + Elegoo IR remote | 1 | Pause, resume and stop the study session |
 
-The IR receiver, remote, RGB LED and buzzer described in the
+The RGB LED and buzzer described in the
 [project concept](project-concept.md#4-components-and-their-role) are planned.
 The current sketch does not use them yet.
 
@@ -31,7 +32,6 @@ Unplug the USB cable while you wire. Use the diagram as a visual reference and t
 Notes on the diagram:
 
 - Tinkercad has no DHT11, so the diagram shows a different temperature sensor in its place. Wire the DHT11 as described in step 3.
-- The IR receiver and remote in the diagram are planned and not used by the sketch yet.
 - Earlier versions of the diagram are in [`wiring-diagrams`](wiring-diagrams/).
 
 ### 1. Power rails
@@ -94,6 +94,16 @@ More light gives a higher reading on A1.
 
 Connect the potentiometer's outer pins to 5V and GND. Turn it to adjust the contrast.
 
+### 6. IR receiver
+
+| IR receiver pin | Connect to |
+| --- | --- |
+| Y (signal) | D11 |
+| R (VCC) | 5V |
+| G (GND) | GND |
+
+Point the receiver where you will hold the remote. The ▶|| button pauses or resumes the study session; FUNC/STOP stops it.
+
 ### Pin summary
 
 | Arduino pin | Connected to |
@@ -102,11 +112,12 @@ Connect the potentiometer's outer pins to 5V and GND. Turn it to adjust the cont
 | D6 | LCD E |
 | D7 | LCD RS |
 | D9 | DHT11 DATA |
+| D11 | IR receiver signal |
 | D12 | HC-SR04 TRIG |
 | D13 | HC-SR04 ECHO |
 | A1 | LDR junction |
 
-These pins match [`Sensors.cpp`](../arduino/Sensors.cpp) and [`LcdDisplay.cpp`](../arduino/LcdDisplay.cpp). If you change a pin, change it in both the code and this guide.
+These pins match [`Sensors.cpp`](../arduino/Sensors.cpp), [`LcdDisplay.cpp`](../arduino/LcdDisplay.cpp) and [`Remote.cpp`](../arduino/Remote.cpp). If you change a pin, change it in both the code and this guide.
 
 ## Wiring problems
 
@@ -119,3 +130,4 @@ After uploading the sketch, use the checks in the [Arduino setup guide](../ardui
 | Brightness percentage is `null` (raw value 0 or 1023) | The LDR, the 10 kΩ resistor and the A1 wire at the junction. |
 | LCD is blank or shows solid blocks | Turn the contrast potentiometer, then check the LCD pins above. |
 | LCD backlight is off | Backlight pins A and K. |
+| Remote does nothing | Signal on D11, VCC and GND. Aim at the receiver and press Play/Pause again; a press can be missed while the DHT11 is being read. |

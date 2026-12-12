@@ -17,12 +17,13 @@
         },
         "nodes": [
             "4b6dd522af141399",
-            "5a1c0f7e2b9d4c61"
+            "5a1c0f7e2b9d4c61",
+            "f3a4b5c6d7e80101"
         ],
         "x": 54,
         "y": 79,
-        "w": 442,
-        "h": 82
+        "w": 732,
+        "h": 142
     },
     {
         "id": "f3a4b5c6d7e80002",
@@ -38,7 +39,7 @@
             "f2a3b4c5d6e70016",
             "f2a3b4c5d6e70017"
         ],
-        "x": 744,
+        "x": 824,
         "y": -1,
         "w": 912,
         "h": 122
@@ -58,9 +59,9 @@
             "f2a3b4c5d6e70013",
             "f1a2b3c4d5e60009"
         ],
-        "x": 734,
+        "x": 814,
         "y": 139,
-        "w": 1152,
+        "w": 1192,
         "h": 142
     },
     {
@@ -95,7 +96,7 @@
             "9f2c6a1d8b3e4570",
             "f2a3b4c5d6e70010"
         ],
-        "x": 1984,
+        "x": 2024,
         "y": 359,
         "w": 442,
         "h": 82
@@ -115,9 +116,9 @@
             "f2a3b4c5d6e70005",
             "f2a3b4c5d6e70018"
         ],
-        "x": 14,
-        "y": 539,
-        "w": 652,
+        "x": 734,
+        "y": 779,
+        "w": 852,
         "h": 162
     },
     {
@@ -151,12 +152,13 @@
             "c3d4e5f6a7b80001",
             "c3d4e5f6a7b80002",
             "c3d4e5f6a7b80003",
-            "c3d4e5f6a7b80005"
+            "c3d4e5f6a7b80005",
+            "c3d4e5f6a7b80101"
         ],
-        "x": 14,
-        "y": 739,
+        "x": 734,
+        "y": 1019,
         "w": 832,
-        "h": 162
+        "h": 202
     },
     {
         "id": "8221220c597b0d9d",
@@ -387,8 +389,8 @@
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80001",
         "name": "Parse JSON reading from serial",
-        "func": "let data;\n\ntry {\n    data = JSON.parse(String(msg.payload));\n} catch (error) {\n    node.warn('Discarded reading: invalid JSON.');\n    return null;\n}\n\nif (data === null || typeof data !== 'object' || Array.isArray(data)) {\n    node.warn('Discarded reading: expected a JSON object.');\n    return null;\n}\n\n// Require exactly the four sensor fields. Missing fields fail the checks below.\nif (Object.keys(data).length !== 4) {\n    node.warn('Discarded reading: expected four sensor fields.');\n    return null;\n}\n\n// null means the sensor has no reading and is allowed.\nconst distanceValid = data.distance === null || (\n    Number.isFinite(data.distance) && data.distance > 0 && data.distance <= 400\n);\n\nconst temperatureValid = data.temperature === null || Number.isFinite(data.temperature);\n\nconst lightAnalogValid = Number.isInteger(data.lightAnalogValue) &&\n    data.lightAnalogValue >= 0 && data.lightAnalogValue <= 1023;\n\nconst lightPercentValid = data.lightRelativePercent === null || (\n    Number.isInteger(data.lightRelativePercent) &&\n    data.lightRelativePercent >= 0 && data.lightRelativePercent <= 100\n);\n\nif (!distanceValid || !temperatureValid || !lightAnalogValid || !lightPercentValid) {\n    node.warn('Discarded reading: a sensor field is missing or invalid.');\n    return null;\n}\n\nmsg.payload = data;\nreturn msg;",
-        "outputs": 1,
+        "func": "let data;\n\ntry {\n    data = JSON.parse(String(msg.payload));\n} catch (error) {\n    node.warn('Discarded reading: invalid JSON.');\n    return null;\n}\n\nif (data === null || typeof data !== 'object' || Array.isArray(data)) {\n    node.warn('Discarded reading: expected a JSON object.');\n    return null;\n}\n\n// An IR remote command is a separate line; send it to the study timer instead.\nif (Object.keys(data).length === 1 && ['pause', 'resume', 'stop'].includes(data.action)) {\n    return [null, { payload: { action: data.action } }];\n}\n\n// Require exactly the four sensor fields. Missing fields fail the checks below.\nif (Object.keys(data).length !== 4) {\n    node.warn('Discarded reading: expected four sensor fields.');\n    return null;\n}\n\n// null means the sensor has no reading and is allowed.\nconst distanceValid = data.distance === null || (\n    Number.isFinite(data.distance) && data.distance > 0 && data.distance <= 400\n);\n\nconst temperatureValid = data.temperature === null || Number.isFinite(data.temperature);\n\nconst lightAnalogValid = Number.isInteger(data.lightAnalogValue) &&\n    data.lightAnalogValue >= 0 && data.lightAnalogValue <= 1023;\n\nconst lightPercentValid = data.lightRelativePercent === null || (\n    Number.isInteger(data.lightRelativePercent) &&\n    data.lightRelativePercent >= 0 && data.lightRelativePercent <= 100\n);\n\nif (!distanceValid || !temperatureValid || !lightAnalogValid || !lightPercentValid) {\n    node.warn('Discarded reading: a sensor field is missing or invalid.');\n    return null;\n}\n\nmsg.payload = data;\nreturn msg;",
+        "outputs": 2,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
@@ -402,8 +404,26 @@
                 "f1a2b3c4d5e60001",
                 "f1a2b3c4d5e60004",
                 "d4e5f6a7b8c90001"
+            ],
+            [
+                "f3a4b5c6d7e80101"
             ]
         ]
+    },
+    {
+        "id": "f3a4b5c6d7e80101",
+        "type": "link out",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80001",
+        "name": "Remote command to timer",
+        "mode": "link",
+        "links": [
+            "c3d4e5f6a7b80101"
+        ],
+        "x": 640,
+        "y": 180,
+        "wires": [],
+        "l": true
     },
     {
         "id": "f1a2b3c4d5e60001",
@@ -424,7 +444,7 @@
         "checkall": "false",
         "repair": false,
         "outputs": 2,
-        "x": 870,
+        "x": 950,
         "y": 180,
         "wires": [
             [
@@ -448,7 +468,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1460,
+        "x": 1540,
         "y": 180,
         "wires": [
             [
@@ -520,7 +540,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1230,
+        "x": 1310,
         "y": 60,
         "wires": [
             [
@@ -547,8 +567,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 120,
-        "y": 600,
+        "x": 840,
+        "y": 860,
         "wires": [
             [
                 "f2a3b4c5d6e70004"
@@ -567,8 +587,8 @@
             "f2a3b4c5d6e70003",
             "f2a3b4c5d6e70016"
         ],
-        "x": 550,
-        "y": 580,
+        "x": 1470,
+        "y": 820,
         "wires": [],
         "l": true
     },
@@ -600,8 +620,8 @@
         "checkall": "false",
         "repair": false,
         "outputs": 3,
-        "x": 310,
-        "y": 600,
+        "x": 1130,
+        "y": 860,
         "wires": [
             [
                 "f2a3b4c5d6e70001"
@@ -634,8 +654,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 550,
-        "y": 660,
+        "x": 1470,
+        "y": 860,
         "wires": [
             []
         ]
@@ -660,8 +680,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 550,
-        "y": 620,
+        "x": 1460,
+        "y": 900,
         "wires": [
             []
         ]
@@ -675,7 +695,7 @@
         "links": [
             "f2a3b4c5d6e70001"
         ],
-        "x": 1460,
+        "x": 1540,
         "y": 240,
         "wires": [
             [
@@ -711,7 +731,7 @@
         "links": [
             "f2a3b4c5d6e70001"
         ],
-        "x": 880,
+        "x": 960,
         "y": 80,
         "wires": [
             [
@@ -737,7 +757,7 @@
         "once": true,
         "onceDelay": "1",
         "topic": "tick",
-        "x": 880,
+        "x": 960,
         "y": 40,
         "wires": [
             [
@@ -764,7 +784,7 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "desk-conditions-widget",
-        "x": 2300,
+        "x": 2340,
         "y": 400,
         "wires": [
             []
@@ -788,8 +808,8 @@
         "once": true,
         "onceDelay": "1",
         "topic": "",
-        "x": 150,
-        "y": 860,
+        "x": 870,
+        "y": 1140,
         "wires": [
             [
                 "c3d4e5f6a7b80002"
@@ -802,15 +822,15 @@
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80007",
         "name": "Study session timer",
-        "func": "const action = msg.payload && msg.payload.action;\nlet s = flow.get('studySession') || { status: 'idle', phase: '', remainingMs: 0, phaseMs: 0, session: 0, completed: 0, config: null, message: '' };\nconst now = Date.now();\nconst whole = (v, min, max) => {\n    const n = Number(v);\n    return v !== '' && v !== null && Number.isInteger(n) && n >= min && n <= max ? n : null;\n};\nconst begin = (phase) => {\n    const c = s.config;\n    const minutes = phase === 'study' ? c.study : phase === 'long break' ? c.longBreak : c.shortBreak;\n    s.phase = phase;\n    s.phaseMs = minutes * 60000;\n    s.remainingMs = s.phaseMs;\n    s.endAt = now + s.phaseMs;\n};\nconst active = s.status === 'running' || s.status === 'paused';\n\nif (action === 'start') {\n    const c = msg.payload.config || {};\n    const config = {\n        study: whole(c.study, 1, 180),\n        shortBreak: whole(c.shortBreak, 1, 60),\n        longBreak: whole(c.longBreak, 1, 120),\n        longEvery: whole(c.longEvery, 1, 20),\n        sessions: whole(c.sessions, 1, 20)\n    };\n    if (active) {\n        s.message = 'A session is already running.';\n    } else if (Object.values(config).includes(null)) {\n        s.message = 'Enter whole numbers within the allowed ranges.';\n    } else {\n        s = { status: 'running', config, session: 1, completed: 0, message: '' };\n        begin('study');\n    }\n} else if (action === 'pause' && s.status === 'running') {\n    s.remainingMs = Math.max(0, s.endAt - now);\n    s.status = 'paused';\n    s.message = '';\n} else if (action === 'resume' && s.status === 'paused') {\n    s.endAt = now + s.remainingMs;\n    s.status = 'running';\n    s.message = '';\n} else if (action === 'stop' && active) {\n    s = { status: 'idle', phase: '', remainingMs: 0, phaseMs: 0, session: 0, completed: 0, config: null, message: 'Session stopped.' };\n} else if (action === 'tick' && s.status === 'running') {\n    s.remainingMs = Math.max(0, s.endAt - now);\n    if (s.remainingMs === 0) {\n        if (s.phase === 'study') {\n            s.completed += 1;\n            if (s.completed >= s.config.sessions) {\n                s.status = 'finished';\n                s.phase = '';\n                s.phaseMs = 0;\n                s.message = 'Routine complete.';\n            } else {\n                begin(s.completed % s.config.longEvery === 0 ? 'long break' : 'short break');\n            }\n        } else {\n            s.session += 1;\n            begin('study');\n        }\n    }\n}\n\nflow.set('studySession', s);\n\nconst secs = Math.ceil(s.remainingMs / 1000);\nconst clock = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');\nconst total = s.config ? s.config.sessions : 0;\nconst phaseFraction = s.phase === 'study' && s.phaseMs > 0 ? 1 - s.remainingMs / s.phaseMs : 0;\nconst progress = s.status === 'finished' ? 100 : total ? Math.round((s.completed + phaseFraction) / total * 100) : 0;\nconst studyMs = s.config ? s.completed * s.config.study * 60000 + (s.phase === 'study' ? s.phaseMs - s.remainingMs : 0) : 0;\n\nconst state = {\n    status: s.status,\n    phase: s.phase,\n    remainingSecs: secs,\n    phaseSecs: Math.round(s.phaseMs / 1000),\n    clock,\n    session: s.session,\n    totalSessions: total,\n    completed: s.completed,\n    progress,\n    studySecs: Math.round(studyMs / 1000),\n    message: s.message\n};\n\n// The LCD is timer-only: no labels, just the time (or dashes when idle).\nconst lcd = s.status === 'idle' ? '--:--' : clock;\nreturn [{ payload: state }, { payload: 'T:' + lcd + '\\n' }];",
+        "func": "const action = msg.payload && msg.payload.action;\nlet s = flow.get('studySession') || { status: 'idle', phase: '', remainingMs: 0, phaseMs: 0, session: 0, completed: 0, config: null, message: '' };\nconst now = Date.now();\nconst whole = (v, min, max) => {\n    const n = Number(v);\n    return v !== '' && v !== null && Number.isInteger(n) && n >= min && n <= max ? n : null;\n};\nconst begin = (phase) => {\n    const c = s.config;\n    const minutes = phase === 'study' ? c.study : phase === 'long break' ? c.longBreak : c.shortBreak;\n    s.phase = phase;\n    s.phaseMs = minutes * 60000;\n    s.remainingMs = s.phaseMs;\n    s.endAt = now + s.phaseMs;\n};\nconst active = s.status === 'running' || s.status === 'paused';\n\nif (action === 'start') {\n    const c = msg.payload.config || {};\n    const config = {\n        study: whole(c.study, 1, 180),\n        shortBreak: whole(c.shortBreak, 1, 60),\n        longBreak: whole(c.longBreak, 1, 120),\n        longEvery: whole(c.longEvery, 1, 20),\n        sessions: whole(c.sessions, 1, 20)\n    };\n    if (active) {\n        s.message = 'A session is already running.';\n    } else if (Object.values(config).includes(null)) {\n        s.message = 'Enter whole numbers within the allowed ranges.';\n    } else {\n        s = { status: 'running', config, session: 1, completed: 0, message: '' };\n        begin('study');\n    }\n} else if (action === 'pause' && s.status === 'running') {\n    s.remainingMs = Math.max(0, s.endAt - now);\n    s.status = 'paused';\n    s.message = '';\n} else if (action === 'resume' && s.status === 'paused') {\n    s.endAt = now + s.remainingMs;\n    s.status = 'running';\n    s.message = '';\n} else if (action === 'stop' && active) {\n    s = { status: 'idle', phase: '', remainingMs: 0, phaseMs: 0, session: 0, completed: 0, config: null, message: 'Session stopped.' };\n} else if (action === 'tick' && s.status === 'running') {\n    s.remainingMs = Math.max(0, s.endAt - now);\n    if (s.remainingMs === 0) {\n        if (s.phase === 'study') {\n            s.completed += 1;\n            if (s.completed >= s.config.sessions) {\n                s.status = 'finished';\n                s.phase = '';\n                s.phaseMs = 0;\n                s.message = 'Routine complete.';\n            } else {\n                begin(s.completed % s.config.longEvery === 0 ? 'long break' : 'short break');\n            }\n        } else {\n            s.session += 1;\n            begin('study');\n        }\n    }\n}\n\nflow.set('studySession', s);\n\nconst secs = Math.ceil(s.remainingMs / 1000);\nconst clock = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');\nconst total = s.config ? s.config.sessions : 0;\nconst phaseFraction = s.phase === 'study' && s.phaseMs > 0 ? 1 - s.remainingMs / s.phaseMs : 0;\nconst progress = s.status === 'finished' ? 100 : total ? Math.round((s.completed + phaseFraction) / total * 100) : 0;\nconst studyMs = s.config ? s.completed * s.config.study * 60000 + (s.phase === 'study' ? s.phaseMs - s.remainingMs : 0) : 0;\n\nconst state = {\n    status: s.status,\n    phase: s.phase,\n    remainingSecs: secs,\n    phaseSecs: Math.round(s.phaseMs / 1000),\n    clock,\n    session: s.session,\n    totalSessions: total,\n    completed: s.completed,\n    progress,\n    studySecs: Math.round(studyMs / 1000),\n    message: s.message\n};\n\n// The Arduino builds the LCD row from this and uses the status for the remote's Play/Pause.\nconst arduinoTimer = { status: s.status, minutes: Math.floor(secs / 60), seconds: secs % 60 };\nreturn [{ payload: state }, { payload: JSON.stringify(arduinoTimer) + '\\n' }];",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 390,
-        "y": 860,
+        "x": 1110,
+        "y": 1140,
         "wires": [
             [
                 "c3d4e5f6a7b80003"
@@ -819,6 +839,24 @@
                 "c3d4e5f6a7b80005"
             ]
         ]
+    },
+    {
+        "id": "c3d4e5f6a7b80101",
+        "type": "link in",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80007",
+        "name": "Remote command to timer",
+        "links": [
+            "f3a4b5c6d7e80101"
+        ],
+        "x": 890,
+        "y": 1180,
+        "wires": [
+            [
+                "c3d4e5f6a7b80002"
+            ]
+        ],
+        "l": true
     },
     {
         "id": "c3d4e5f6a7b80003",
@@ -838,8 +876,8 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 380,
-        "y": 780,
+        "x": 1100,
+        "y": 1060,
         "wires": [
             [
                 "c3d4e5f6a7b80002"
@@ -853,8 +891,8 @@
         "g": "f3a4b5c6d7e80007",
         "name": "Timer to Arduino LCD",
         "serial": "8221220c597b0d9d",
-        "x": 720,
-        "y": 860,
+        "x": 1440,
+        "y": 1140,
         "wires": []
     },
     {
@@ -1058,7 +1096,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1540,
+        "x": 1620,
         "y": 60,
         "wires": [],
         "l": true
@@ -1073,7 +1111,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1760,
+        "x": 1880,
         "y": 180,
         "wires": [],
         "l": true
@@ -1088,7 +1126,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1140,
+        "x": 1220,
         "y": 240,
         "wires": [],
         "l": true
@@ -1136,7 +1174,7 @@
             "f2a3b4c5d6e70014",
             "f2a3b4c5d6e70015"
         ],
-        "x": 2090,
+        "x": 2130,
         "y": 400,
         "wires": [
             [

@@ -33,7 +33,7 @@ readings are advisory, not calibrated measurements.
 ## Run it
 
 1. **Wire the hardware** using the [parts list and wiring guide](docs/hardware-setup.md).
-2. **Upload the Arduino sketch:** install the [Arduino IDE](https://www.arduino.cc/en/software) and the **DHT sensor library** by Adafruit. Open `arduino/arduino.ino`, choose **Arduino Uno** and its USB **COM port**, then upload. `LiquidCrystal` is included with the Arduino IDE. See the [Arduino setup guide](arduino/README.md).
+2. **Upload the Arduino sketch:** install the [Arduino IDE](https://www.arduino.cc/en/software) and the [required libraries](arduino/README.md#required-libraries) (ArduinoJson 7, DHT sensor library, LiquidCrystal, IRremote). Open `arduino/arduino.ino`, choose **Arduino Uno** and its USB **COM port**, then upload. See the [Arduino setup guide](arduino/README.md).
 3. **Install Node-RED packages** in your Node-RED user directory:
 
    ```powershell
