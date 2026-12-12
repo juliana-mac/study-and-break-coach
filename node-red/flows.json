@@ -36,7 +36,7 @@
             "08af038d748692f2",
             "f2a3b4c5d6e70011"
         ],
-        "x": 554,
+        "x": 734,
         "y": 19,
         "w": 482,
         "h": 82
@@ -59,7 +59,7 @@
             "f2a3b4c5d6e70012",
             "f2a3b4c5d6e70013"
         ],
-        "x": 544,
+        "x": 734,
         "y": 139,
         "w": 1532,
         "h": 142
@@ -80,8 +80,8 @@
             "f2a3b4c5d6e70014",
             "f2a3b4c5d6e70015"
         ],
-        "x": 544,
-        "y": 309,
+        "x": 734,
+        "y": 319,
         "w": 1072,
         "h": 142
     },
@@ -97,7 +97,7 @@
             "9f2c6a1d8b3e4570",
             "f2a3b4c5d6e70010"
         ],
-        "x": 1784,
+        "x": 1984,
         "y": 359,
         "w": 442,
         "h": 82
@@ -106,18 +106,20 @@
         "id": "f3a4b5c6d7e80004",
         "type": "group",
         "z": "e83fb476e6e4524b",
-        "name": "6. Settings: reset live statistics",
+        "name": "6. Settings: reset live statistics and store desk distance",
         "style": {
             "label": true
         },
         "nodes": [
             "a1b2c3d4e5f60003",
-            "f2a3b4c5d6e70001"
+            "f2a3b4c5d6e70001",
+            "f2a3b4c5d6e70004",
+            "f2a3b4c5d6e70005"
         ],
-        "x": 34,
-        "y": 369,
-        "w": 462,
-        "h": 82
+        "x": 14,
+        "y": 539,
+        "w": 652,
+        "h": 162
     },
     {
         "id": "f3a4b5c6d7e80006",
@@ -133,8 +135,8 @@
             "d4e5f6a7b8c90004",
             "d4e5f6a7b8c90005"
         ],
-        "x": 544,
-        "y": 499,
+        "x": 734,
+        "y": 519,
         "w": 852,
         "h": 202
     },
@@ -424,7 +426,7 @@
         "checkall": "false",
         "repair": false,
         "outputs": 2,
-        "x": 680,
+        "x": 870,
         "y": 180,
         "wires": [
             [
@@ -469,7 +471,7 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 980,
+        "x": 1170,
         "y": 180,
         "wires": [
             [
@@ -489,7 +491,7 @@
         "round": "",
         "mult": "single",
         "reduce": false,
-        "x": 1270,
+        "x": 1460,
         "y": 180,
         "wires": [
             [
@@ -509,7 +511,7 @@
         "round": "",
         "mult": "single",
         "reduce": false,
-        "x": 1490,
+        "x": 1680,
         "y": 180,
         "wires": [
             [
@@ -529,7 +531,7 @@
         "round": "",
         "mult": "single",
         "reduce": false,
-        "x": 1710,
+        "x": 1900,
         "y": 180,
         "wires": [
             [
@@ -556,8 +558,8 @@
         "checkall": "false",
         "repair": false,
         "outputs": 2,
-        "x": 680,
-        "y": 350,
+        "x": 870,
+        "y": 360,
         "wires": [
             [
                 "f1a2b3c4d5e60005"
@@ -587,8 +589,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 980,
-        "y": 350,
+        "x": 1170,
+        "y": 360,
         "wires": [
             [
                 "f1a2b3c4d5e60006"
@@ -607,8 +609,8 @@
         "round": "",
         "mult": "single",
         "reduce": false,
-        "x": 1270,
-        "y": 350,
+        "x": 1460,
+        "y": 360,
         "wires": [
             [
                 "f2a3b4c5d6e70014"
@@ -621,14 +623,14 @@
         "z": "e83fb476e6e4524b",
         "g": "f3a4b5c6d7e80002",
         "name": "Detect desk presence",
-        "func": "const PRESENT_BELOW = 90;\nconst AWAY_ABOVE = 110;\nconst distance = msg.payload.distance;\nlet present = context.get('present') || false;\n\n// Keep the previous state between the two thresholds to avoid flickering.\nif (distance === null) {\n    present = false;\n} else if (distance < PRESENT_BELOW) {\n    present = true;\n} else if (distance > AWAY_ABOVE) {\n    present = false;\n}\n\ncontext.set('present', present);\nmsg.present = present;\nreturn msg;",
+        "func": "// The Settings page stores the desk distance (cm) in flow context.\nconst deskDistance = flow.get('deskDistance') || 100;\nconst distance = msg.payload.distance;\n\nmsg.present = distance !== null && distance < deskDistance;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
+        "x": 860,
         "y": 60,
         "wires": [
             [
@@ -648,18 +650,18 @@
         "order": 1,
         "width": "4",
         "height": "0",
-        "format": "<template>\n    <form class=\"study-settings\" @submit.prevent=\"saveSettings\">\n        <p class=\"study-settings-description\">Set your temperature comfort range and minimum desk brightness, then save them together.</p>\n        <fieldset>\n            <legend>Temperature comfort range (°C)</legend>\n            <label for=\"temperature-min\">Minimum temperature (°C)</label>\n            <input id=\"temperature-min\" v-model=\"min\" type=\"number\" step=\"any\" required>\n            <label for=\"temperature-max\">Maximum temperature (°C)</label>\n            <input id=\"temperature-max\" v-model=\"max\" type=\"number\" step=\"any\" required>\n        </fieldset>\n        <fieldset>\n            <legend>Desk brightness</legend>\n            <label for=\"brightness-min\">Minimum relative brightness (%)</label>\n            <input id=\"brightness-min\" v-model=\"threshold\" type=\"number\" min=\"0\" max=\"100\" step=\"any\">\n            <p>Leave blank to disable the brightness target.</p>\n        </fieldset>\n        <fieldset>\n            <legend>Smoothing</legend>\n            <p>Temperature average, minimum and maximum, plus brightness average, use the 10 most recent valid readings.</p>\n            <button type=\"button\" @click=\"resetAverages\">Reset rolling averages</button>\n        </fieldset>\n        <button type=\"submit\">Save settings</button>\n        <p role=\"status\">{{ feedback }}</p>\n    </form>\n</template>\n<script>\nexport default {\n    data() { return { min: 18, max: 24, threshold: '', feedback: '' } },\n    methods: {\n        readSettings() {\n            const key = 'studyCoachSettings';\n            const raw = localStorage.getItem(key);\n            const settings = raw === null ? { temperatureLimits: { min: 18, max: 24 }, brightnessThreshold: null } : JSON.parse(raw);\n            if (!settings || !settings.temperatureLimits || typeof settings.temperatureLimits.min !== 'number' || typeof settings.temperatureLimits.max !== 'number' || !Number.isFinite(settings.temperatureLimits.min) || !Number.isFinite(settings.temperatureLimits.max) || settings.temperatureLimits.min > settings.temperatureLimits.max || (settings.brightnessThreshold !== null && (typeof settings.brightnessThreshold !== 'number' || !Number.isFinite(settings.brightnessThreshold) || settings.brightnessThreshold < 0 || settings.brightnessThreshold > 100))) throw new Error('Invalid saved settings');\n            if (raw === null) localStorage.setItem(key, JSON.stringify(settings));\n            localStorage.removeItem('studyCoachTemperatureLimits');\n            localStorage.removeItem('studyCoachBrightnessThreshold');\n            return settings;\n        },\n        loadSettings() {\n            try {\n                const settings = this.readSettings();\n                this.min = settings.temperatureLimits.min;\n                this.max = settings.temperatureLimits.max;\n                this.threshold = settings.brightnessThreshold === null ? '' : settings.brightnessThreshold;\n            } catch (error) {\n                this.feedback = 'Could not load saved settings. Please save them again.';\n            }\n        },\n        saveSettings() {\n            if (String(this.min).trim() === '' || String(this.max).trim() === '') {\n                this.feedback = 'Enter both temperature limits.';\n                return;\n            }\n            const min = Number(this.min);\n            const max = Number(this.max);\n            if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {\n                this.feedback = 'Enter valid temperature limits with the minimum at or below the maximum.';\n                return;\n            }\n            const rawThreshold = String(this.threshold).trim();\n            const brightnessThreshold = rawThreshold === '' ? null : Number(this.threshold);\n            if (brightnessThreshold !== null && (!Number.isFinite(brightnessThreshold) || brightnessThreshold < 0 || brightnessThreshold > 100)) {\n                this.feedback = 'Enter a brightness threshold from 0 to 100%, or leave it blank.';\n                return;\n            }\n            try {\n                const settings = { temperatureLimits: { min, max }, brightnessThreshold };\n                localStorage.setItem('studyCoachSettings', JSON.stringify(settings));\n                localStorage.removeItem('studyCoachTemperatureLimits');\n                localStorage.removeItem('studyCoachBrightnessThreshold');\n                window.dispatchEvent(new Event('study-coach-settings'));\n                this.feedback = 'Study settings saved in this browser.';\n            } catch (error) {\n                this.feedback = 'Could not save study settings in this browser.';\n            }\n        },\n        onStorage(event) { if (event.key === 'studyCoachSettings' || event.key === null) this.loadSettings() },\n        onSettings() { this.loadSettings() },\n        resetAverages() {\n            this.send({ reset: true });\n            this.feedback = 'Rolling averages reset. Saved history is not affected.';\n        }\n    },\n    mounted() {\n        this.loadSettings();\n        window.addEventListener('storage', this.onStorage);\n        window.addEventListener('study-coach-settings', this.onSettings);\n    },\n    unmounted() {\n        window.removeEventListener('storage', this.onStorage);\n        window.removeEventListener('study-coach-settings', this.onSettings);\n    }\n}\n</script>\n<style>\n.study-settings { display: grid; gap: 18px; padding: 12px 0; }\n.study-settings-description { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #d5d9de; }\n.study-settings label, .study-settings input, .study-settings button { display: block; }\n.study-settings fieldset { border: 1px solid #aaa; border-radius: 4px; padding: 16px; margin: 0; }\n.study-settings legend { padding: 0 4px; }\n.study-settings input { border: 1px solid #666; border-radius: 4px; padding: 6px; margin: 4px 0 12px; width: 100%; }\n.study-settings fieldset p { margin: 4px 0 0; }\n.study-settings button { background: #0d74ce; color: white; border-radius: 4px; padding: 8px; }\n</style>",
+        "format": "<template>\n    <form class=\"study-settings\" @submit.prevent=\"saveSettings\">\n        <p class=\"study-settings-description\">Set your desk distance, temperature comfort range and minimum desk brightness, then save them together.</p>\n        <fieldset>\n            <legend>Desk presence</legend>\n            <label for=\"desk-distance\">Desk distance (cm)</label>\n            <input id=\"desk-distance\" v-model=\"deskDistance\" type=\"number\" min=\"15\" max=\"190\" step=\"any\" required>\n            <p>You count as present when closer than this distance.</p>\n        </fieldset>\n        <fieldset>\n            <legend>Temperature comfort range (°C)</legend>\n            <label for=\"temperature-min\">Minimum temperature (°C)</label>\n            <input id=\"temperature-min\" v-model=\"min\" type=\"number\" step=\"any\" required>\n            <label for=\"temperature-max\">Maximum temperature (°C)</label>\n            <input id=\"temperature-max\" v-model=\"max\" type=\"number\" step=\"any\" required>\n        </fieldset>\n        <fieldset>\n            <legend>Desk brightness</legend>\n            <label for=\"brightness-min\">Minimum relative brightness (%)</label>\n            <input id=\"brightness-min\" v-model=\"threshold\" type=\"number\" min=\"0\" max=\"100\" step=\"any\">\n            <p>Leave blank to disable the brightness target.</p>\n        </fieldset>\n        <fieldset>\n            <legend>Smoothing</legend>\n            <p>Temperature average, minimum and maximum, plus brightness average, use the 10 most recent valid readings.</p>\n            <button type=\"button\" @click=\"resetAverages\">Reset rolling averages</button>\n        </fieldset>\n        <button type=\"submit\">Save settings</button>\n        <p role=\"status\">{{ feedback }}</p>\n    </form>\n</template>\n<script>\nexport default {\n    data() { return { min: 18, max: 24, threshold: '', deskDistance: 100, feedback: '' } },\n    methods: {\n        isValidDeskDistance(value) {\n            return typeof value === 'number' && Number.isFinite(value) && value >= 15 && value <= 190;\n        },\n        sendDeskDistance() {\n            this.send({ topic: 'deskDistance', payload: this.deskDistance });\n        },\n        readSettings() {\n            const key = 'studyCoachSettings';\n            const raw = localStorage.getItem(key);\n            const settings = raw === null ? { temperatureLimits: { min: 18, max: 24 }, brightnessThreshold: null, deskDistance: 100 } : JSON.parse(raw);\n            if (!settings || !settings.temperatureLimits || typeof settings.temperatureLimits.min !== 'number' || typeof settings.temperatureLimits.max !== 'number' || !Number.isFinite(settings.temperatureLimits.min) || !Number.isFinite(settings.temperatureLimits.max) || settings.temperatureLimits.min > settings.temperatureLimits.max || (settings.brightnessThreshold !== null && (typeof settings.brightnessThreshold !== 'number' || !Number.isFinite(settings.brightnessThreshold) || settings.brightnessThreshold < 0 || settings.brightnessThreshold > 100)) || (settings.deskDistance !== undefined && !this.isValidDeskDistance(settings.deskDistance))) throw new Error('Invalid saved settings');\n            // Settings saved before the desk distance existed use the default.\n            if (settings.deskDistance === undefined) settings.deskDistance = 100;\n            if (raw === null) localStorage.setItem(key, JSON.stringify(settings));\n            localStorage.removeItem('studyCoachTemperatureLimits');\n            localStorage.removeItem('studyCoachBrightnessThreshold');\n            return settings;\n        },\n        loadSettings() {\n            try {\n                const settings = this.readSettings();\n                this.min = settings.temperatureLimits.min;\n                this.max = settings.temperatureLimits.max;\n                this.threshold = settings.brightnessThreshold === null ? '' : settings.brightnessThreshold;\n                this.deskDistance = settings.deskDistance;\n                this.sendDeskDistance();\n            } catch (error) {\n                this.feedback = 'Could not load saved settings. Please save them again.';\n            }\n        },\n        saveSettings() {\n            if (String(this.min).trim() === '' || String(this.max).trim() === '') {\n                this.feedback = 'Enter both temperature limits.';\n                return;\n            }\n            const min = Number(this.min);\n            const max = Number(this.max);\n            if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) {\n                this.feedback = 'Enter valid temperature limits with the minimum at or below the maximum.';\n                return;\n            }\n            const rawThreshold = String(this.threshold).trim();\n            const brightnessThreshold = rawThreshold === '' ? null : Number(this.threshold);\n            if (brightnessThreshold !== null && (!Number.isFinite(brightnessThreshold) || brightnessThreshold < 0 || brightnessThreshold > 100)) {\n                this.feedback = 'Enter a brightness threshold from 0 to 100%, or leave it blank.';\n                return;\n            }\n            const deskDistance = String(this.deskDistance).trim() === '' ? NaN : Number(this.deskDistance);\n            if (!this.isValidDeskDistance(deskDistance)) {\n                this.feedback = 'Enter a desk distance from 15 to 190 cm.';\n                return;\n            }\n            try {\n                const settings = { temperatureLimits: { min, max }, brightnessThreshold, deskDistance };\n                localStorage.setItem('studyCoachSettings', JSON.stringify(settings));\n                localStorage.removeItem('studyCoachTemperatureLimits');\n                localStorage.removeItem('studyCoachBrightnessThreshold');\n                window.dispatchEvent(new Event('study-coach-settings'));\n                this.deskDistance = deskDistance;\n                this.sendDeskDistance();\n                this.feedback = 'Study settings saved in this browser.';\n            } catch (error) {\n                this.feedback = 'Could not save study settings in this browser.';\n            }\n        },\n        onStorage(event) { if (event.key === 'studyCoachSettings' || event.key === null) this.loadSettings() },\n        onSettings() { this.loadSettings() },\n        resetAverages() {\n            this.send({ topic: 'reset', reset: true });\n            this.feedback = 'Rolling averages reset. Saved history is not affected.';\n        }\n    },\n    mounted() {\n        this.loadSettings();\n        window.addEventListener('storage', this.onStorage);\n        window.addEventListener('study-coach-settings', this.onSettings);\n    },\n    unmounted() {\n        window.removeEventListener('storage', this.onStorage);\n        window.removeEventListener('study-coach-settings', this.onSettings);\n    }\n}\n</script>\n<style>\n.study-settings { display: grid; gap: 18px; padding: 12px 0; }\n.study-settings-description { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #d5d9de; }\n.study-settings label, .study-settings input, .study-settings button { display: block; }\n.study-settings fieldset { border: 1px solid #aaa; border-radius: 4px; padding: 16px; margin: 0; }\n.study-settings legend { padding: 0 4px; }\n.study-settings input { border: 1px solid #666; border-radius: 4px; padding: 6px; margin: 4px 0 12px; width: 100%; }\n.study-settings fieldset p { margin: 4px 0 0; }\n.study-settings button { background: #0d74ce; color: white; border-radius: 4px; padding: 8px; }\n</style>",
         "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 140,
-        "y": 410,
+        "x": 120,
+        "y": 600,
         "wires": [
             [
-                "f2a3b4c5d6e70001"
+                "f2a3b4c5d6e70004"
             ]
         ]
     },
@@ -674,10 +676,70 @@
             "f2a3b4c5d6e70002",
             "f2a3b4c5d6e70003"
         ],
-        "x": 380,
-        "y": 410,
+        "x": 550,
+        "y": 580,
         "wires": [],
         "l": true
+    },
+    {
+        "id": "f2a3b4c5d6e70004",
+        "type": "switch",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80004",
+        "name": "Reset or distance?",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "reset",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "deskDistance",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 310,
+        "y": 600,
+        "wires": [
+            [
+                "f2a3b4c5d6e70001"
+            ],
+            [
+                "f2a3b4c5d6e70005"
+            ]
+        ]
+    },
+    {
+        "id": "f2a3b4c5d6e70005",
+        "type": "change",
+        "z": "e83fb476e6e4524b",
+        "g": "f3a4b5c6d7e80004",
+        "name": "Store desk distance",
+        "rules": [
+            {
+                "t": "set",
+                "p": "deskDistance",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 550,
+        "y": 660,
+        "wires": [
+            []
+        ]
     },
     {
         "id": "f2a3b4c5d6e70002",
@@ -688,7 +750,7 @@
         "links": [
             "f2a3b4c5d6e70001"
         ],
-        "x": 1270,
+        "x": 1460,
         "y": 240,
         "wires": [
             [
@@ -708,8 +770,8 @@
         "links": [
             "f2a3b4c5d6e70001"
         ],
-        "x": 1270,
-        "y": 410,
+        "x": 1460,
+        "y": 420,
         "wires": [
             [
                 "f1a2b3c4d5e60006"
@@ -736,7 +798,7 @@
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "desk-conditions-widget",
-        "x": 2100,
+        "x": 2300,
         "y": 400,
         "wires": [
             []
@@ -842,8 +904,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 720,
-        "y": 540,
+        "x": 910,
+        "y": 560,
         "wires": [
             [
                 "d4e5f6a7b8c90003",
@@ -902,8 +964,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1270,
-        "y": 540,
+        "x": 1460,
+        "y": 560,
         "wires": [
             []
         ]
@@ -958,8 +1020,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1270,
-        "y": 600,
+        "x": 1460,
+        "y": 620,
         "wires": [
             []
         ]
@@ -1014,8 +1076,8 @@
         "height": "5",
         "className": "",
         "interpolation": "linear",
-        "x": 1270,
-        "y": 660,
+        "x": 1460,
+        "y": 680,
         "wires": [
             []
         ]
@@ -1030,7 +1092,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 920,
+        "x": 1100,
         "y": 60,
         "wires": [],
         "l": true
@@ -1045,7 +1107,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1950,
+        "x": 2140,
         "y": 180,
         "wires": [],
         "l": true
@@ -1060,7 +1122,7 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 950,
+        "x": 1140,
         "y": 240,
         "wires": [],
         "l": true
@@ -1075,8 +1137,8 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 1500,
-        "y": 350,
+        "x": 1690,
+        "y": 360,
         "wires": [],
         "l": true
     },
@@ -1090,8 +1152,8 @@
         "links": [
             "f2a3b4c5d6e70010"
         ],
-        "x": 940,
-        "y": 400,
+        "x": 1130,
+        "y": 410,
         "wires": [],
         "l": true
     },
@@ -1108,7 +1170,7 @@
             "f2a3b4c5d6e70014",
             "f2a3b4c5d6e70015"
         ],
-        "x": 1890,
+        "x": 2090,
         "y": 400,
         "wires": [
             [
