@@ -46,6 +46,10 @@ Temperature and brightness readings are guidance, not calibrated measurements.
 4. **Set the serial port:** edit the `COM3` serial-port setting in `node-red/flows.json` to match the Arduino port. Use the same port selected in the Arduino IDE, and close Serial Monitor before starting Node-RED.
 5. **Start the flow** from the repository root with `node-red .\node-red\flows.json`. Open the dashboard at <http://localhost:1880/dashboard>.
 
+## Video
+
+The video is unlisted on YouTube and can be watched by anyone with the link: [Watch the video](https://youtu.be/lZBBkf8Zd8U).
+
 ## Process & reflection
 
 The project grew from early sensor and wiring tests into a Node-RED dashboard with live statistics, an LCD timer, remote controls and saved profiles, following the [initial project concept](docs/initial-project-concept.md). A few ideas are still on the to-do list: the remote can pause, resume and stop, but it cannot browse profiles or confirm a new session, early break or stop request. I also did not add the planned automatic pause after a sustained absence from the desk. The concept suggested a 15-minute long break after every four study sessions; in the current timer, both the long-break duration and interval can be changed, and the next study phase starts automatically when a break ends. The RGB LED and buzzer are still planned, too.
