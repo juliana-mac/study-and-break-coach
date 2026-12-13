@@ -44,7 +44,7 @@ Temperature and brightness readings are guidance, not calibrated measurements.
    `node-red-node-smooth` is not required.
 
 4. **Set the serial port:** edit the `COM3` serial-port setting in `node-red/flows.json` to match the Arduino port. Use the same port selected in the Arduino IDE, and close Serial Monitor before starting Node-RED.
-5. **Start the flow** from the repository root with `npm start`. Open the dashboard at <http://localhost:1880/dashboard>.
+5. **Start the flow** from the repository root with `node-red .\node-red\flows.json`. Open the dashboard at <http://localhost:1880/dashboard>.
 
 ## Process & reflection
 
