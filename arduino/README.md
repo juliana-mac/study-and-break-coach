@@ -1,19 +1,19 @@
 # Arduino setup
 
-`arduino.ino` reads an ultrasonic distance sensor, a DHT11 temperature sensor
-and a photoresistor (LDR). It sends one line of JSON per loop to Node-RED over
-USB; the 30 ms loop delay and serial transmission time determine the rate.
+The sketch in `arduino.ino` reads an ultrasonic distance sensor, a DHT11 and a
+photoresistor (LDR). It sends a line of JSON to Node-RED over USB on every
+loop. The 30 ms delay and time spent sending each message set the update rate.
 
-The IR remote's ▶|| (Play/Pause) button sends `{"action":"resume"}` when
-Node-RED reports a paused timer, and `{"action":"pause"}` otherwise. Every
-second Node-RED sends the timer as one JSON line, for example
+Pressing ▶|| (Play/Pause) on the IR remote sends `{"action":"resume"}` if
+Node-RED says the timer is paused; otherwise, it sends `{"action":"pause"}`.
+Node-RED sends the timer back once a second as a JSON line, for example
 `{"status":"running","minutes":25,"seconds":0}`, so the remote stays in step
 with the dashboard's Pause and Resume buttons. The FUNC/STOP button sends
 `{"action":"stop"}` to end the current session.
 
-The 16×2 LCD shows the session state and remaining time on row 1
-(`No session`, `Ongoing: 25:00` or `Paused: 25:00`) and the latest
-temperature, brightness and distance on row 2, for example `21.2C 38% 16cm`.
+Row 1 of the 16×2 LCD shows the session state and time remaining (`No session`,
+`Ongoing: 25:00` or `Paused: 25:00`). Row 2 shows the latest temperature,
+brightness and distance, for example `21.2C 38% 16cm`.
 
 For the parts list and wiring, see [Hardware setup](../docs/hardware-setup.md).
 
@@ -56,8 +56,9 @@ sequenceDiagram
 | `Remote.cpp` | Reads the IR remote with IRremote and picks pause, resume or stop |
 | `NodeRedSerial.cpp` | Sends sensor JSON and remote commands, reads the timer JSON (uses ArduinoJson) |
 
-Each `.h` file lists what the rest of the sketch can use. Keep all files in the
-`arduino` folder; the Arduino IDE compiles them together.
+Each `.h` file lists the functions and values available to the rest of the
+sketch. Keep all the files in the `arduino` folder so the Arduino IDE can
+compile them together.
 
 ## Required libraries
 
@@ -84,7 +85,8 @@ with the ultrasonic sensor's ECHO signal. IRremote uses Timer2, so `tone()`
 
 ## Check the output
 
-Open **Tools → Serial Monitor** at **9600 baud**. You should see lines like:
+Open **Tools → Serial Monitor** and set it to **9600 baud**. You should see
+lines like:
 
 ```json
 {"distance":23.45,"temperature":22.1,"lightAnalogValue":512,"lightRelativePercent":50}
@@ -97,9 +99,9 @@ Open **Tools → Serial Monitor** at **9600 baud**. You should see lines like:
 - Press ▶|| on the remote: `{"action":"pause"}` appears. Send a `paused` timer line, then press again: `{"action":"resume"}` appears.
 - Press FUNC/STOP on the remote: `{"action":"stop"}` appears.
 
-A missing reading is sent as `null`. The brightness percentage is relative,
-not lux, and is `null` when the raw value is 0 or 1023. If a reading stays
-`null`, see [wiring problems](../docs/hardware-setup.md#wiring-problems).
+Missing readings are sent as `null`. Brightness is relative, not measured in
+lux; its percentage is `null` when the raw value is 0 or 1023. If a reading
+keeps showing `null`, check the [wiring problems](../docs/hardware-setup.md#wiring-problems).
 
 Close Serial Monitor before starting Node-RED; only one program can use the
 port. In the [Node-RED flow](../node-red/flows.json), set the serial port to

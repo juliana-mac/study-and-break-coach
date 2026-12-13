@@ -2,14 +2,14 @@
 
 ## Concept
 
-The Study & Break Coach helps students follow a study routine at their desk. An
-Arduino Uno uses an ultrasonic sensor to detect desk presence and a DHT11 and
-photoresistor to monitor temperature and relative brightness. A Node-RED
-dashboard provides study and break timers, live desk conditions, sensor
-statistics and history. The LCD shows the timer and current sensor readings;
-the IR remote provides simple routine controls. The coach estimates desk
-attendance only—it does not measure concentration or computer screen time.
-Temperature and brightness readings are advisory, not calibrated measurements.
+The Study & Break Coach helps students stick to a study routine at their desk.
+An Arduino Uno uses an ultrasonic sensor to estimate desk presence, while a
+DHT11 and photoresistor track temperature and relative brightness. The
+Node-RED dashboard brings together study and break timers, live readings,
+statistics and history. The LCD shows the timer and current sensor readings,
+and the IR remote handles basic controls. The coach tracks desk attendance;
+it cannot tell whether someone is concentrating or measure their screen time.
+Temperature and brightness readings are guidance, not calibrated measurements.
 
 ## Tier
 
@@ -32,7 +32,7 @@ Temperature and brightness readings are advisory, not calibrated measurements.
 ## Run it
 
 1. **Wire the hardware** using the [parts list and wiring guide](docs/hardware-setup.md).
-2. **Upload the Arduino sketch:** install the [Arduino IDE](https://www.arduino.cc/en/software) and the [required libraries](arduino/README.md#required-libraries) (ArduinoJson 7, DHT sensor library, LiquidCrystal, IRremote). Open `arduino/arduino.ino`, choose **Arduino Uno** and its USB **COM port**, then upload. See the [Arduino setup guide](arduino/README.md).
+2. **Upload the Arduino sketch:** install the [Arduino IDE](https://www.arduino.cc/en/software) and the [required libraries](arduino/README.md#required-libraries) (ArduinoJson 7, DHT sensor library, LiquidCrystal and IRremote). Open `arduino/arduino.ino`, select **Arduino Uno** and its USB **COM port**, then upload. See the [Arduino setup guide](arduino/README.md) for details.
 3. **Install Node-RED packages** in your Node-RED user directory:
 
    ```powershell
@@ -48,11 +48,11 @@ Temperature and brightness readings are advisory, not calibrated measurements.
 
 ## Process & reflection
 
-The project broadly followed the [initial project concept](docs/initial-project-concep.md), growing from sensor tests and wiring into a Node-RED dashboard with live statistics, an LCD timer, remote controls, and saved profiles. Some planned features remain incomplete: the IR remote currently supports pause/resume and stop, while remote profile browsing, session confirmation, early-break requests, and stop confirmation are not configured. I did not implement the planned use of the ultrasonic sensor's distance readings to pause the timer after a sustained absence and resume it when the student returns. The concept also proposed a 15-minute long break after every four study sessions. The current timer makes the long-break duration and interval configurable and resumes the study phase automatically when a break ends. The RGB LED and buzzer also remain planned.
+The project grew from early sensor and wiring tests into a Node-RED dashboard with live statistics, an LCD timer, remote controls and saved profiles, following the [initial project concept](docs/initial-project-concept.md). A few ideas are still on the to-do list: the remote can pause, resume and stop, but it cannot browse profiles or confirm a new session, early break or stop request. I also did not add the planned automatic pause after a sustained absence from the desk. The concept suggested a 15-minute long break after every four study sessions; in the current timer, both the long-break duration and interval can be changed, and the next study phase starts automatically when a break ends. The RGB LED and buzzer are still planned, too.
 
-My biggest challenge was getting the IR remote to work. I did not realize it required the IRremote library (`IRremote.hpp`). Copilot and ChatGPT helped me identify and understand the library and its button codes; once I could map those codes to actions, the configured controls became much easier to implement.
+Getting the IR remote working was my biggest challenge. I hadn't realized it needed the IRremote library (`IRremote.hpp`). Copilot and ChatGPT helped me understand the library and identify the button codes. Once I mapped those codes to actions, adding the controls was much easier.
 
-Next time, I would manage my time better, investigate existing Node-RED nodes before coding solutions such as averages, make a wiring diagram that matches the actual components, and standardize wire colors by function. Tinkercad did not include the exact components used in the real setup, which made a realistic diagram harder to create.
+Next time, I would plan my time better and check for existing Node-RED nodes before coding things like averages. I would also make the wiring diagram match the actual parts and use consistent wire colors for each function. Tinkercad was missing some of the components in the real setup, so making an accurate diagram was difficult.
 
 **Tools and sources:** Arduino IDE, Node-RED Dashboard 2, IRremote, GitHub Copilot, and ChatGPT. Background sources included Seppänen, Fisk & Lei (2006) and CCOHS lighting guidance, as listed in the concept.
 

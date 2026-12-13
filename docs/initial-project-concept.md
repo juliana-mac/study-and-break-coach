@@ -1,16 +1,21 @@
 # Project concept: Study & Break Coach
 
-**Status:** this is the agreed concept, not a description of what has been built or demonstrated. Update the README checklist only after each feature works on the real hardware.
+**Status:** This document describes the agreed concept, not necessarily what is
+built or demonstrated. Mark a feature complete in the README only after it
+works on the real hardware.
 
 **Target tier:** Tier 2 (maximum 20/20).
 
-See [assignment-guidance.md](assignment-guidance.md) for the extracted tier requirements, deliverables, timeline, rubric and project rules.
+The project is designed to meet the assignment's Tier 2 requirements.
 
 ## 1. Concept and audience
 
-The Study & Break Coach is a desk companion for **one student at a fixed desk** whose laptop stays connected to the Arduino by USB. It helps the student follow a study routine they chose and notice when their desk might be too warm or too dark.
+The Study & Break Coach is a desk companion for **one student at a fixed desk**.
+The student's laptop stays connected to the Arduino by USB. The coach helps
+them follow a routine they've chosen and notice when their desk might be too
+warm or too dark.
 
-It answers three questions the raw sensor numbers do not:
+It helps answer three questions that raw sensor readings can't:
 
 - How much did I actually study today and this week, without counting the time I was away?
 - Did I take real breaks away from the desk?
@@ -24,7 +29,8 @@ It answers three questions the raw sensor numbers do not:
 
 ### How it differs from the "Study buddy desk" example
 
-The assignment lists a similar inspiration idea. This project goes further in its own direction:
+The assignment suggests a similar idea, but this project takes a different
+approach:
 
 - named, reusable study profiles and unsaved ad hoc routines;
 - breaks that only start once the student actually leaves the desk;
@@ -34,12 +40,12 @@ The assignment lists a similar inspiration idea. This project goes further in it
 
 ## 2. A typical study routine
 
-1. The student picks a saved profile from the dashboard or with the IR remote, or configures and launches an ad hoc routine on the dashboard.
+1. The student picks a saved profile on the dashboard or with the IR remote, or sets up a one-off routine on the dashboard.
 2. They start the routine while detected at the desk. The first study session begins and the LCD shows the remaining time.
-3. If they leave the desk for longer than the configured absence delay, counted study time pauses and an interruption is recorded. When they come back, a presence-paused session continues where it stopped; a manually paused session still requires Play or the dashboard's resume control.
+3. If they stay away longer than the configured delay, study time pauses and the interruption is recorded. When they return, a session paused because of their absence resumes where it left off. A manual pause still needs Play or the dashboard's resume control.
 4. When a study session ends, the dashboard asks them to step away and shows break suggestions. The break timer only starts once they actually leave.
-5. If they come back early, the break keeps running and the suggestions stay visible until it ends.
-6. When the break ends, the buzzer calls them back. When they are detected at the desk, the coach asks them to confirm before the next study session starts.
+5. If they return early, the break timer keeps running and the suggestions stay on screen until the break ends.
+6. When the break ends, the buzzer calls them back. Once they're detected at the desk, the coach asks them to confirm before the next study session starts.
 7. After the last study session, the routine ends without another break.
 
 ## 3. Agreed features
@@ -58,12 +64,14 @@ Every routine, saved or ad hoc, uses the same settings:
 
 - **Default Pomodoro profile:** 25-minute study sessions, 5-minute short breaks, a 15-minute long break after every 4 sessions, 8 sessions in total. These are conventional timer settings, not scientifically required durations.
 - **Custom profiles:** the student can create, name, edit and save their own profiles. Keep at most five saved profiles in total, including the initial Pomodoro profile. At the limit, disable creation with an explanation; editing and deleting remain available.
-- **Ad hoc routine:** the student enters the settings just before starting. They are used once and not saved.
+- **Ad hoc routine:** the student enters the settings just before starting. The routine runs once and is not saved.
 - For the demo, a short ad hoc routine (for example 1-minute sessions) shows the full cycle quickly.
 
 ### IR remote: simple controls, not configuration
 
-The remote complements the dashboard. Profile creation and editing, ad hoc setup, thresholds, history and statistics resets stay on the dashboard. Once an ad hoc routine has been launched there, the remote can control it.
+The remote provides quick controls; the dashboard handles profile creation and
+editing, one-off setup, thresholds, history and statistics resets. Once a
+one-off routine is running, the remote can control it.
 
 **Current sketch:** Play/Pause pauses or resumes an active session. Func/Stop immediately stops the routine. Both do nothing when no session is active. The remaining controls and confirmation behavior below are planned, not implemented.
 
@@ -143,7 +151,10 @@ No motors are used, so no external power or driver board is needed.
 
 ## 5. Dashboard and insights
 
-The dashboard runs in Node-RED on the connected laptop and has exactly two pages: **Study** and **Insights**. Use simple HTML/CSS sections, a dropdown and ordinary buttons, rather than nested profile tabs or extra settings pages.
+The dashboard runs in Node-RED on the connected laptop and has two pages:
+**Study** and **Insights**. Keep the interface simple, using HTML/CSS sections,
+a dropdown and standard buttons instead of nested profile tabs or extra
+settings pages.
 
 ### Page 1: Study
 
@@ -195,13 +206,15 @@ Routine controls, timers, break guidance and confirmation prompts are not duplic
 
 Readings are sampled at most once per second. The moving average uses the newest 10 samples. The trend compares the newest half of a configurable trend window (default 30 seconds, 5–120 seconds on the Settings page) with the older half; differences below the configurable trend tolerance count as stable (temperature 0.1–5 °C, default 0.5 °C; brightness 0.5–25 percentage points, default 2). The away time is counted by Node-RED's 1-second tick, and a missed ultrasonic echo keeps the last confirmed presence. Statistics are marked stale, and presence becomes unknown, after 10 seconds without valid data; unknown time never counts as absence.
 
-A **Reset statistics** button clears the averages and trends and restarts the away timer. It does not affect settings, the study timer or the history charts.
+The **Reset statistics** button clears the averages and trends and restarts the
+away timer. It leaves settings, the study timer and history charts unchanged.
 
 ### Storage
 
 - Profiles and history are stored in the **browser's local storage** on the laptop.
 - History keeps only computed summaries per day (study time, sessions, breaks, interruptions, average temperature and light, time outside limits), not every sensor reading.
-- If the browser storage is cleared, the data is lost. This is acceptable for a personal study tool.
+- Clearing the browser's storage deletes this data. That's acceptable for a
+  personal study tool.
 
 ## 6. Draft README concept (under 150 words)
 

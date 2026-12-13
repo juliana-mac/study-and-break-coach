@@ -1,7 +1,8 @@
 # Hardware setup
 
-This guide lists the parts and explains how to wire them to the Arduino Uno.
-To upload the sketch afterwards, see the [Arduino setup guide](../arduino/README.md).
+Use this guide to gather the parts and connect them to the Arduino Uno. When
+you're ready to upload the sketch, follow the
+[Arduino setup guide](../arduino/README.md).
 
 ## Parts
 
@@ -25,7 +26,8 @@ The current sketch does not use them yet.
 
 ## Wiring instructions
 
-Unplug the USB cable while you wire. Use the diagram as a visual reference and the tables below for the exact pins.
+Unplug the USB cable before wiring. The diagram gives you a visual overview;
+use the tables below to connect each part to the correct pin.
 
 ![Wiring diagram v3](wiring-diagrams/wiring-diagram-v3.png)
 
@@ -50,7 +52,7 @@ Every "5V" and "GND" below means these rails.
 | ECHO | D13 |
 | GND | GND |
 
-Point the sensor at the place where the student sits.
+Aim the sensor at the student's seat.
 
 ### 3. DHT11 temperature sensor
 
@@ -64,7 +66,8 @@ A bare DHT11 (without a module board) needs a 10 kΩ pull-up resistor between DA
 
 ### 4. LDR brightness sensor
 
-The LDR and the 10 kΩ resistor form a voltage divider. The point where they meet is the **junction**.
+The LDR and 10 kΩ resistor form a voltage divider. Their shared connection is
+the **junction**.
 
 | Connection | From | To |
 | --- | --- | --- |
@@ -92,7 +95,8 @@ More light gives a higher reading on A1.
 | A (backlight +) | 5V, through a resistor if your module needs one |
 | K (backlight −) | GND |
 
-Connect the potentiometer's outer pins to 5V and GND. Turn it to adjust the contrast.
+Connect the potentiometer's outer pins to 5V and GND, then turn it to adjust
+the contrast.
 
 ### 6. IR receiver
 
@@ -102,7 +106,8 @@ Connect the potentiometer's outer pins to 5V and GND. Turn it to adjust the cont
 | R (VCC) | 5V |
 | G (GND) | GND |
 
-Point the receiver where you will hold the remote. The ▶|| button pauses or resumes the study session; FUNC/STOP stops it.
+Aim the receiver toward where you'll use the remote. Press ▶|| to pause or
+resume the study session, or FUNC/STOP to stop it.
 
 ### Pin summary
 
@@ -117,7 +122,10 @@ Point the receiver where you will hold the remote. The ▶|| button pauses or re
 | D13 | HC-SR04 ECHO |
 | A1 | LDR junction |
 
-These pins match [`Sensors.cpp`](../arduino/Sensors.cpp), [`LcdDisplay.cpp`](../arduino/LcdDisplay.cpp) and [`Remote.cpp`](../arduino/Remote.cpp). If you change a pin, change it in both the code and this guide.
+These pins match [`Sensors.cpp`](../arduino/Sensors.cpp),
+[`LcdDisplay.cpp`](../arduino/LcdDisplay.cpp) and
+[`Remote.cpp`](../arduino/Remote.cpp). If you move a connection, update both
+the code and this guide.
 
 ## Wiring problems
 
